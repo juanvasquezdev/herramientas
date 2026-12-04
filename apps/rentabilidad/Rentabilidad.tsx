@@ -3,7 +3,7 @@ import { formatearDinero } from '../../shared/dinero'
 import { BarraDePartes, type Parte } from '../../shared/graficos'
 import { imprimirConTitulo } from '../../shared/imprimir'
 import { cambiarEnLista, quitarDeLista } from '../../shared/lista'
-import { formatearNumero } from '../../shared/numero'
+import { aPositivo, formatearNumero } from '../../shared/numero'
 import { Respaldo } from '../../shared/Respaldo'
 import { TarjetaPerfil } from '../../shared/TarjetaPerfil'
 import {
@@ -27,6 +27,7 @@ import {
   CLAVE_GUARDADO,
   type Costo,
   costoVacio,
+  describirUnidades,
   esAnalisis,
   type Modo,
 } from './modelo'
@@ -182,7 +183,7 @@ export default function Rentabilidad() {
               valor={
                 resultado.equilibrioUnidades === null
                   ? 'No se alcanza'
-                  : `${formatearNumero(resultado.equilibrioUnidades, 0)} unidades`
+                  : describirUnidades(resultado.equilibrioUnidades)
               }
               detalle="Lo mínimo que debes vender al mes para no perder."
               tono={resultado.equilibrioUnidades === null ? 'mal' : 'neutro'}
@@ -191,7 +192,7 @@ export default function Rentabilidad() {
               etiqueta="Ganancia al mes"
               valor={formatearDinero(resultado.gananciaMensual)}
               tono={resultado.gananciaMensual < 0 ? 'mal' : 'neutro'}
-              detalle={`Vendiendo ${analisis.unidades || 0} unidades.`}
+              detalle={`Vendiendo ${describirUnidades(aPositivo(analisis.unidades))}.`}
             />
           </Indicadores>
         </div>
@@ -263,7 +264,7 @@ function Avisos({ analisis, resultado }: { analisis: Analisis; resultado: Result
   if (equilibrio !== null && equilibrio > unidades && unidades > 0) {
     return (
       <Aviso tono="alerta">
-        Para no perder necesitas vender {formatearNumero(equilibrio, 0)} unidades al mes y estimas{' '}
+        Para no perder necesitas vender {describirUnidades(equilibrio)} al mes y estimas{' '}
         {analisis.unidades}.
       </Aviso>
     )

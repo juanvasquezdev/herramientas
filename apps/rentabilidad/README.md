@@ -8,7 +8,7 @@ Calcula a cómo hay que vender algo para cubrir los costos y ganar lo que se qui
 
 ## El problema
 
-En muchos negocios pequeños el precio se pone mirando a la competencia o sumándole "un poquito" al costo. Sin contar el arriendo, los servicios ni la comisión del datáfono o de la plataforma, se puede vender mucho y aun así perder plata.
+En muchos negocios el precio se pone mirando a la competencia o sumándole "un poquito" al costo. Sin contar el arriendo, los servicios ni la comisión del datáfono o de la plataforma, se puede vender mucho y aun así perder plata.
 
 ## Qué hace
 
@@ -18,6 +18,13 @@ En muchos negocios pequeños el precio se pone mirando a la competencia o sumán
 - Calcula el punto de equilibrio: cuántas unidades hay que vender al mes para no perder.
 - Muestra en una barra en qué se va cada venta: costos, fijos, comisión y ganancia.
 - Avisa cuando el precio deja pérdida o cuando el margen pedido es imposible.
+- Con **Imprimir o PDF**, saca una hoja carta con las entradas, el precio, el margen y el punto de equilibrio.
+
+## Tu marca
+
+La hoja usa la marca que guardaste en [Cotizador](../cotizador), [Propuesta de servicios](../propuesta) o [Diagnóstico de pérdidas](../diagnostico). Desde **Tu marca** también puedes subir o quitar el logo, cambiar el nombre, el NIT, el sitio y el contacto, y elegir si aparece «Hecho con H&J Open».
+
+Antes de guardar el PDF, abre la vista de impresión del navegador y revisa el encabezado. El color se usa en el título y la línea del documento si tiene contraste suficiente sobre blanco.
 
 ## Cómo está hecho
 

@@ -57,9 +57,8 @@ export function Inicio() {
       <header className={estilos.cabecera}>
         <h1 className={estilos.titular}>Herramientas</h1>
         <p className={estilos.entrada}>
-          {herramientas.length} herramientas pequeñas que resuelven una tarea concreta de un negocio
-          o de un entrenamiento. Corren en el navegador, no piden cuenta y guardan los datos en tu
-          equipo.
+          Resuelve tareas de tu negocio o tu entrenamiento. Las herramientas funcionan en el
+          navegador, sin cuenta, y guardan los datos en tu equipo.
         </p>
       </header>
 
@@ -157,7 +156,7 @@ export function Inicio() {
 
       <footer className={estilos.pie}>
         <span>
-          Hecho por <a href={PORTAFOLIO}>Juan Vasquez</a> · H&amp;J Company
+          Hecho por <a href={PORTAFOLIO}>Juan Vasquez</a> · H&amp;J Company Systems
         </span>
         <a href={REPO}>
           Código en GitHub <ArrowUpRight size={13} aria-hidden />

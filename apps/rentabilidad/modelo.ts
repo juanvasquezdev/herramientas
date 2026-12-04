@@ -1,4 +1,5 @@
 import { nuevoId } from '../../shared/id'
+import { formatearNumero } from '../../shared/numero'
 import { esListaDe, esUnoDe, tieneTextos } from '../../shared/validar'
 
 /** Lo que la persona escribe en la calculadora. Las cuentas están en calculo.ts. */
@@ -48,6 +49,10 @@ export function analisisInicial(): Analisis {
 }
 
 const esCosto = (dato: unknown) => tieneTextos(dato, ['id', 'nombre', 'monto'])
+
+export function describirUnidades(cantidad: number): string {
+  return `${formatearNumero(cantidad)} ${cantidad === 1 ? 'unidad' : 'unidades'}`
+}
 
 export function esAnalisis(dato: unknown): dato is Analisis {
   if (!tieneTextos(dato, ['producto', 'unidades', 'comision', 'margen', 'precio'])) return false

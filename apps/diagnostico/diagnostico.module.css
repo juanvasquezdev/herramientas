@@ -132,8 +132,20 @@
   gap: 18px;
 }
 
+.papel :global(.doc-encabezado-marca) {
+  margin-bottom: 18px;
+}
+
+.papelColumnas :global(.doc-seccion) {
+  margin-top: 0;
+}
+
 .papelColumnas :global(.doc-totales) {
   width: 100%;
+}
+
+.papel > :global(.doc-totales) {
+  width: min(100%, 390px);
 }
 
 .papel :global(.doc-totales > div) {

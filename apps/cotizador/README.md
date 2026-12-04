@@ -16,9 +16,15 @@ Quien vende servicios o productos por encargo cotiza varias veces por semana. Lo
 - Exporta un documento limpio en PDF desde la ventana de impresión del navegador.
 - Guarda todo en el navegador: si se cierra la pestaña, la cotización sigue ahí.
 - El botón **Nueva** limpia el cliente y los ítems, conserva el impuesto, la validez y las notas, y sube el consecutivo (`COT-0001` → `COT-0002`).
-- Los datos de la empresa se escriben una sola vez y sirven también en la [propuesta de servicios](../propuesta).
+- **Tu marca** comparte los datos de la empresa con [Propuesta de servicios](../propuesta), [Precio y rentabilidad](../rentabilidad) y [Diagnóstico de pérdidas](../diagnostico).
 - Descarga una copia de seguridad en un archivo y la vuelve a cargar, por ejemplo para pasar los datos a otro equipo.
 - Funciona en celular: cada ítem pasa a ser un bloque en vez de una fila.
+
+## Tu marca
+
+Escribe el nombre, el contacto, el NIT y el sitio web. Puedes subir, cambiar o quitar un logo PNG, JPEG o WebP. El navegador guarda una copia del logo de hasta 480 px de lado mayor.
+
+Revisa el encabezado en pantalla y usa **Exportar PDF** para verlo en la hoja carta. El color del documento solo se aplica al título y a la línea del encabezado al imprimir. Si el color es muy claro sobre blanco, la hoja usa negro. Puedes desmarcar **Mostrar «Hecho con H&J Open» en mis documentos**.
 
 ## Cómo está hecho
 
