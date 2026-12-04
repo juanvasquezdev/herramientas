@@ -14,7 +14,10 @@ describe('nuevaCotizacion', () => {
     cliente: { nombre: 'Ana', empresa: 'Panadería Ana', email: 'ana@correo.co' },
     numero: 'COT-0007',
     impuesto: '0',
-    items: [{ id: 'a', descripcion: 'Página web', cantidad: '1', precio: '900000' }],
+    descuentoTotal: { tipo: 'pesos', valor: '5000' },
+    items: [
+      { id: 'a', descripcion: 'Página web', cantidad: '1', precio: '900000', descuento: '10' },
+    ],
   }
 
   const nueva = nuevaCotizacion(anterior, '2026-10-07')
@@ -29,6 +32,7 @@ describe('nuevaCotizacion', () => {
     expect(nueva.cliente).toEqual({ nombre: '', empresa: '', email: '' })
     expect(nueva.items).toHaveLength(1)
     expect(nueva.items[0]).toMatchObject({ descripcion: '', cantidad: '1', precio: '' })
+    expect(nueva.descuentoTotal).toEqual({ tipo: 'porcentaje', valor: '' })
   })
 
   it('pone el número siguiente y la fecha de hoy', () => {
@@ -44,6 +48,14 @@ describe('nuevaCotizacion', () => {
 })
 
 describe('esCotizacion', () => {
+  it('rechaza descuentos guardados fuera del rango o con un tipo desconocido', () => {
+    const cotizacion = cotizacionInicial('2026-10-07')
+    const item = { ...cotizacion.items[0], descuento: '101' }
+    expect(esCotizacion({ ...cotizacion, items: [item] })).toBe(false)
+    expect(esCotizacion({ ...cotizacion, descuentoTotal: { tipo: 'otro', valor: '0' } })).toBe(
+      false,
+    )
+  })
   it('acepta una cotización recién creada', () => {
     expect(esCotizacion(cotizacionInicial('2026-10-07'))).toBe(true)
   })
@@ -78,14 +90,30 @@ describe('esCotizacion', () => {
 })
 
 describe('cotizacionDeArranque', () => {
+  const { descuentoTotal: _descuentoTotal, ...base } = cotizacionInicial('2026-10-01')
+  const anterior = {
+    ...base,
+    items: [{ id: 'a', descripcion: 'Caja Brumel', cantidad: '2', precio: '7500' }],
+  }
   const almacenCon = (datos: Record<string, string>): Almacen => ({
     getItem: (clave) => datos[clave] ?? null,
     setItem: () => {},
   })
 
+  it('migra un borrador v2 y lo conserva sin descuentos', () => {
+    const almacen = almacenCon({
+      'herramientas:cotizador:v2': JSON.stringify({ ...anterior, numero: 'COT-0042' }),
+    })
+    expect(cotizacionDeArranque(almacen)).toMatchObject({
+      numero: 'COT-0042',
+      items: [{ ...anterior.items[0], descuento: '' }],
+      descuentoTotal: { tipo: 'porcentaje', valor: '' },
+    })
+  })
+
   it('conserva la cotización de la versión anterior, sin los datos de la empresa', () => {
     const vieja = {
-      ...cotizacionInicial('2026-10-01'),
+      ...anterior,
       empresa: { nombre: 'Taller', contacto: 'hola@taller.co', telefono: '' },
       numero: 'COT-0012',
     }
