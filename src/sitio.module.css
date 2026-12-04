@@ -542,7 +542,8 @@
 
   /* Con este ancho la sexta queda cortada a la mitad: es la pista de que la barra se desliza. */
   .dockItem {
-    width: 60px;
+    width: max-content;
+    min-width: 60px;
   }
 
   /* En celular cada ficha es un renglón: el ícono a la izquierda y el texto al lado. */
