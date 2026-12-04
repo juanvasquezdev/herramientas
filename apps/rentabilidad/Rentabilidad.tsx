@@ -1,9 +1,11 @@
-import { Plus, RotateCcw, Trash2 } from 'lucide-react'
+import { Plus, Printer, RotateCcw, Trash2 } from 'lucide-react'
 import { formatearDinero } from '../../shared/dinero'
 import { BarraDePartes, type Parte } from '../../shared/graficos'
+import { imprimirConTitulo } from '../../shared/imprimir'
 import { cambiarEnLista, quitarDeLista } from '../../shared/lista'
 import { formatearNumero } from '../../shared/numero'
 import { Respaldo } from '../../shared/Respaldo'
+import { TarjetaPerfil } from '../../shared/TarjetaPerfil'
 import {
   Aviso,
   Boton,
@@ -16,7 +18,9 @@ import {
   Tarjeta,
 } from '../../shared/ui'
 import { useGuardadoLocal } from '../../shared/useGuardadoLocal'
+import { usePerfil } from '../../shared/usePerfil'
 import { calcular, type Resultado } from './calculo'
+import { Documento } from './Documento'
 import {
   type Analisis,
   analisisInicial,
@@ -34,6 +38,7 @@ const MODOS: ReadonlyArray<{ valor: Modo; texto: string }> = [
 ]
 
 export default function Rentabilidad() {
+  const marca = usePerfil()
   const [analisis, setAnalisis] = useGuardadoLocal<Analisis>(
     CLAVE_GUARDADO,
     analisisInicial,
@@ -49,161 +54,171 @@ export default function Rentabilidad() {
   }
 
   return (
-    <Pagina>
-      <Encabezado
-        titulo="Precio y rentabilidad"
-        descripcion="Encuentra el precio que cubre tus costos y deja el margen que quieres, o revisa cuánto te queda con el precio que ya tienes."
-      >
-        <Boton onClick={limpiar}>
-          <RotateCcw size={16} aria-hidden /> Empezar de cero
-        </Boton>
-      </Encabezado>
+    <>
+      <Pagina>
+        <Encabezado
+          titulo="Precio y rentabilidad"
+          descripcion="Encuentra el precio que cubre tus costos y deja el margen que quieres, o revisa cuánto te queda con el precio que ya tienes."
+        >
+          <Boton onClick={limpiar}>
+            <RotateCcw size={16} aria-hidden /> Empezar de cero
+          </Boton>
+          <Boton variante="primario" onClick={() => imprimirConTitulo('Precio y rentabilidad')}>
+            <Printer size={16} aria-hidden /> Imprimir o PDF
+          </Boton>
+        </Encabezado>
 
-      <Campo
-        etiqueta="Producto o servicio"
-        value={analisis.producto}
-        onChange={(e) => cambiar({ producto: e.target.value })}
-        placeholder="Ej.: torta de chocolate, corte de cabello"
-      />
-
-      <div className="ui-columnas">
-        <ListaDeCostos
-          titulo="Costos por unidad"
-          ayuda="Lo que gastas cada vez que haces o vendes una."
-          ejemplo="Ej.: ingredientes, empaque, envío"
-          costos={analisis.variables}
-          alCambiar={(variables) => cambiar({ variables })}
-          total={`Por unidad: ${formatearDinero(resultado.costoVariable)}`}
+        <Campo
+          etiqueta="Producto o servicio"
+          value={analisis.producto}
+          onChange={(e) => cambiar({ producto: e.target.value })}
+          placeholder="Ej.: torta de chocolate, corte de cabello"
         />
-        <ListaDeCostos
-          titulo="Costos fijos al mes"
-          ayuda="Lo que pagas vendas mucho o poco."
-          ejemplo="Ej.: arriendo, servicios, internet"
-          costos={analisis.fijos}
-          alCambiar={(fijos) => cambiar({ fijos })}
-          total={`Al mes: ${formatearDinero(resultado.costosFijos)}`}
-        />
-      </div>
 
-      <Tarjeta>
-        <div className={estilos.supuestos}>
-          <Campo
-            etiqueta="Unidades que vendes al mes"
-            type="number"
-            min="0"
-            inputMode="numeric"
-            value={analisis.unidades}
-            onChange={(e) => cambiar({ unidades: e.target.value })}
+        <div className="ui-columnas">
+          <ListaDeCostos
+            titulo="Costos por unidad"
+            ayuda="Lo que gastas cada vez que haces o vendes una."
+            ejemplo="Ej.: ingredientes, empaque, envío"
+            costos={analisis.variables}
+            alCambiar={(variables) => cambiar({ variables })}
+            total={`Por unidad: ${formatearDinero(resultado.costoVariable)}`}
           />
-          <Campo
-            etiqueta="Comisión por venta (%)"
-            type="number"
-            min="0"
-            step="any"
-            inputMode="decimal"
-            value={analisis.comision}
-            onChange={(e) => cambiar({ comision: e.target.value })}
-            ayuda="Pasarela de pagos, datáfono o plataforma. 0 si vendes en efectivo."
+          <ListaDeCostos
+            titulo="Costos fijos al mes"
+            ayuda="Lo que pagas vendas mucho o poco."
+            ejemplo="Ej.: arriendo, servicios, internet"
+            costos={analisis.fijos}
+            alCambiar={(fijos) => cambiar({ fijos })}
+            total={`Al mes: ${formatearDinero(resultado.costosFijos)}`}
           />
         </div>
 
-        <div className={estilos.modo}>
-          <Segmentos
-            etiqueta="Qué quieres calcular"
-            nombre="rentabilidad-modo"
-            opciones={MODOS}
-            valor={analisis.modo}
-            alCambiar={(modo) => cambiar({ modo })}
-          />
-          {analisis.modo === 'margen' ? (
+        <Tarjeta>
+          <div className={estilos.supuestos}>
             <Campo
-              etiqueta="Margen que quieres (%)"
+              etiqueta="Unidades que vendes al mes"
               type="number"
               min="0"
-              max="99"
-              step="any"
-              inputMode="decimal"
-              value={analisis.margen}
-              onChange={(e) => cambiar({ margen: e.target.value })}
-              ayuda="De cada $100 que cobras, cuántos te quedan."
+              inputMode="numeric"
+              value={analisis.unidades}
+              onChange={(e) => cambiar({ unidades: e.target.value })}
             />
-          ) : (
             <Campo
-              etiqueta="Precio al que vendes"
+              etiqueta="Comisión por venta (%)"
               type="number"
               min="0"
               step="any"
               inputMode="decimal"
-              value={analisis.precio}
-              onChange={(e) => cambiar({ precio: e.target.value })}
-              placeholder="0"
+              value={analisis.comision}
+              onChange={(e) => cambiar({ comision: e.target.value })}
+              ayuda="Pasarela de pagos, datáfono o plataforma. 0 si vendes en efectivo."
             />
-          )}
-        </div>
-      </Tarjeta>
+          </div>
 
-      <Avisos analisis={analisis} resultado={resultado} />
-
-      {/* aria-live: quien usa lector de pantalla oye el resultado cuando cambia un dato. */}
-      <div aria-live="polite">
-        <Indicadores className={estilos.indicadores}>
-          {analisis.modo === 'margen' ? (
-            <Indicador
-              principal
-              etiqueta="Precio de venta sugerido"
-              valor={formatearDinero(resultado.precio)}
-              detalle={`Costo por unidad: ${formatearDinero(resultado.costoPorUnidad)}`}
+          <div className={estilos.modo}>
+            <Segmentos
+              etiqueta="Qué quieres calcular"
+              nombre="rentabilidad-modo"
+              opciones={MODOS}
+              valor={analisis.modo}
+              alCambiar={(modo) => cambiar({ modo })}
             />
-          ) : (
-            <Indicador
-              principal
-              etiqueta="Margen real"
-              valor={`${formatearNumero(resultado.margen, 1)} %`}
-              tono={resultado.margen < 0 ? 'mal' : 'neutro'}
-              detalle={`Costo por unidad: ${formatearDinero(resultado.costoPorUnidad)}`}
-            />
-          )}
-          <Indicador
-            etiqueta="Ganancia por unidad"
-            valor={formatearDinero(resultado.gananciaPorUnidad)}
-            tono={resultado.gananciaPorUnidad < 0 ? 'mal' : 'neutro'}
-          />
-          <Indicador
-            etiqueta="Punto de equilibrio"
-            valor={
-              resultado.equilibrioUnidades === null
-                ? 'No se alcanza'
-                : `${formatearNumero(resultado.equilibrioUnidades, 0)} unidades`
-            }
-            detalle="Lo mínimo que debes vender al mes para no perder."
-            tono={resultado.equilibrioUnidades === null ? 'mal' : 'neutro'}
-          />
-          <Indicador
-            etiqueta="Ganancia al mes"
-            valor={formatearDinero(resultado.gananciaMensual)}
-            tono={resultado.gananciaMensual < 0 ? 'mal' : 'neutro'}
-            detalle={`Vendiendo ${analisis.unidades || 0} unidades.`}
-          />
-        </Indicadores>
-      </div>
-
-      {resultado.precio > 0 && resultado.gananciaPorUnidad >= 0 && (
-        <Tarjeta titulo="En qué se va cada venta" className={estilos.reparto}>
-          <BarraDePartes
-            titulo="Cómo se reparte el precio de una unidad"
-            partes={partesDelPrecio(resultado)}
-            formato={formatearDinero}
-          />
+            {analisis.modo === 'margen' ? (
+              <Campo
+                etiqueta="Margen que quieres (%)"
+                type="number"
+                min="0"
+                max="99"
+                step="any"
+                inputMode="decimal"
+                value={analisis.margen}
+                onChange={(e) => cambiar({ margen: e.target.value })}
+                ayuda="De cada $100 que cobras, cuántos te quedan."
+              />
+            ) : (
+              <Campo
+                etiqueta="Precio al que vendes"
+                type="number"
+                min="0"
+                step="any"
+                inputMode="decimal"
+                value={analisis.precio}
+                onChange={(e) => cambiar({ precio: e.target.value })}
+                placeholder="0"
+              />
+            )}
+          </div>
         </Tarjeta>
-      )}
 
-      <Respaldo
-        herramienta="rentabilidad"
-        datos={analisis}
-        esValido={esAnalisis}
-        alCargar={setAnalisis}
-      />
-    </Pagina>
+        <Avisos analisis={analisis} resultado={resultado} />
+
+        {/* aria-live: quien usa lector de pantalla oye el resultado cuando cambia un dato. */}
+        <div aria-live="polite">
+          <Indicadores className={estilos.indicadores}>
+            {analisis.modo === 'margen' ? (
+              <Indicador
+                principal
+                etiqueta="Precio de venta sugerido"
+                valor={formatearDinero(resultado.precio)}
+                detalle={`Costo por unidad: ${formatearDinero(resultado.costoPorUnidad)}`}
+              />
+            ) : (
+              <Indicador
+                principal
+                etiqueta="Margen real"
+                valor={`${formatearNumero(resultado.margen, 1)} %`}
+                tono={resultado.margen < 0 ? 'mal' : 'neutro'}
+                detalle={`Costo por unidad: ${formatearDinero(resultado.costoPorUnidad)}`}
+              />
+            )}
+            <Indicador
+              etiqueta="Ganancia por unidad"
+              valor={formatearDinero(resultado.gananciaPorUnidad)}
+              tono={resultado.gananciaPorUnidad < 0 ? 'mal' : 'neutro'}
+            />
+            <Indicador
+              etiqueta="Punto de equilibrio"
+              valor={
+                resultado.equilibrioUnidades === null
+                  ? 'No se alcanza'
+                  : `${formatearNumero(resultado.equilibrioUnidades, 0)} unidades`
+              }
+              detalle="Lo mínimo que debes vender al mes para no perder."
+              tono={resultado.equilibrioUnidades === null ? 'mal' : 'neutro'}
+            />
+            <Indicador
+              etiqueta="Ganancia al mes"
+              valor={formatearDinero(resultado.gananciaMensual)}
+              tono={resultado.gananciaMensual < 0 ? 'mal' : 'neutro'}
+              detalle={`Vendiendo ${analisis.unidades || 0} unidades.`}
+            />
+          </Indicadores>
+        </div>
+
+        {resultado.precio > 0 && resultado.gananciaPorUnidad >= 0 && (
+          <Tarjeta titulo="En qué se va cada venta" className={estilos.reparto}>
+            <BarraDePartes
+              titulo="Cómo se reparte el precio de una unidad"
+              partes={partesDelPrecio(resultado)}
+              formato={formatearDinero}
+            />
+          </Tarjeta>
+        )}
+
+        <TarjetaPerfil {...marca} />
+
+        <Respaldo
+          herramienta="rentabilidad"
+          datos={analisis}
+          esValido={esAnalisis}
+          alCargar={setAnalisis}
+        />
+      </Pagina>
+      <div className="solo-impresion">
+        <Documento perfil={marca.perfil} analisis={analisis} resultado={resultado} />
+      </div>
+    </>
   )
 }
 

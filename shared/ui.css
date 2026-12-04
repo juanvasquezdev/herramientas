@@ -434,6 +434,12 @@ select.ui-entrada {
   color: var(--texto);
 }
 
+[data-categoria='negocio'] .ui-segmento span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+}
+
 .ui-segmento input:checked + span {
   background: var(--texto);
   color: var(--sobre);
@@ -646,6 +652,15 @@ select.ui-entrada {
 
 .ui-enlace:hover {
   color: var(--texto);
+}
+
+/* Controles de los formularios de negocio, también cómodos en pantalla táctil. */
+[data-categoria='negocio'] :is(.ui-boton, .ui-entrada, .ui-enlace) {
+  min-height: 44px;
+}
+
+[data-categoria='negocio'] .ui-boton-icono {
+  min-width: 44px;
 }
 
 /* ---------- Celular ---------- */

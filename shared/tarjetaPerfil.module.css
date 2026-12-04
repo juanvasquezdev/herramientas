@@ -1,0 +1,68 @@
+.logoAcciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.casilla {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: 8px 0;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.casilla input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--texto);
+}
+
+.vista {
+  padding: 12px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-chico);
+  background: var(--superficie-suave);
+}
+
+.vista h3 {
+  margin: 0 0 8px;
+}
+
+.vista :global(.doc-encabezado) {
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin: 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--texto);
+}
+
+.vista :global(.doc-encabezado) p {
+  margin: 0;
+  color: var(--texto);
+}
+
+.vista :global(.doc-marca) {
+  font-size: 1.25rem;
+}
+
+.vista :global(.doc-tipo) {
+  font-size: 0.875rem;
+}
+
+@media (max-width: 640px) {
+  .vista :global(.doc-encabezado) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .vista :global(.doc-derecha) {
+    text-align: left;
+  }
+}

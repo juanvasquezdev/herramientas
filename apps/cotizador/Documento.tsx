@@ -1,5 +1,5 @@
 import { formatearDinero } from '../../shared/dinero'
-import { Membrete } from '../../shared/documento'
+import { CreditoDocumento, MembreteDeMarca } from '../../shared/documento'
 import { formatearFecha } from '../../shared/fecha'
 import type { Perfil } from '../../shared/perfil'
 import { precioUnitario, type Totales, totalItem } from './calculo'
@@ -14,13 +14,11 @@ interface Props {
 /** La cotización como sale en el papel o en el PDF. En pantalla está oculta. */
 export function Documento({ perfil, cotizacion, totales }: Props) {
   const { cliente, items } = cotizacion
-  const contacto = [perfil.correo, perfil.telefono].filter(Boolean).join(' · ')
 
   return (
-    <article className="doc">
-      <Membrete
-        marca={perfil.nombre || 'Tu empresa'}
-        detalle={contacto}
+    <article className="doc doc-carta">
+      <MembreteDeMarca
+        perfil={perfil}
         tipo="COTIZACIÓN"
         renglones={[
           cotizacion.numero,
@@ -83,6 +81,7 @@ export function Documento({ perfil, cotizacion, totales }: Props) {
           <strong>Notas:</strong> {cotizacion.notas}
         </p>
       )}
+      <CreditoDocumento perfil={perfil} />
     </article>
   )
 }

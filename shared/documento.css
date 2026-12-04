@@ -24,6 +24,49 @@
   border-bottom: 2px solid #1a1a1a;
 }
 
+.doc-encabezado-marca {
+  overflow-wrap: anywhere;
+  break-inside: avoid;
+}
+
+.doc-encabezado-marca > div {
+  min-width: 0;
+}
+
+.doc-logo {
+  display: block;
+  max-width: min(100%, 128px);
+  max-height: 72px;
+  margin-bottom: 8px;
+  object-fit: contain;
+}
+
+.doc-credito {
+  margin-top: 26px;
+  font-size: 11px;
+  color: var(--texto-suave);
+  break-inside: avoid;
+}
+
+@page carta {
+  size: letter;
+  margin: 18mm;
+}
+
+@media print {
+  .doc-carta {
+    page: carta;
+  }
+
+  .doc-encabezado-marca {
+    border-bottom: 1px solid var(--doc-color, var(--texto));
+  }
+
+  .doc-encabezado-marca .doc-tipo {
+    color: var(--doc-color, var(--texto));
+  }
+}
+
 /* El nombre de quien emite el documento. */
 .doc-marca {
   font-family: var(--f-titulo);

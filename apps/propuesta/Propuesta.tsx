@@ -25,7 +25,7 @@ import {
 import estilos from './propuesta.module.css'
 
 export default function Propuesta() {
-  const [perfil, setPerfil] = usePerfil()
+  const marca = usePerfil()
   const [propuesta, setPropuesta] = useGuardadoLocal<DatosPropuesta>(
     CLAVE_GUARDADO,
     propuestaInicial,
@@ -72,7 +72,7 @@ export default function Propuesta() {
         </Encabezado>
 
         <div className="ui-columnas">
-          <TarjetaPerfil perfil={perfil} alCambiar={setPerfil} />
+          <TarjetaPerfil {...marca} />
           <Tarjeta titulo="Cliente" icono={<User size={15} aria-hidden />}>
             <Campo
               etiqueta="Nombre"
@@ -251,7 +251,7 @@ export default function Propuesta() {
       </Pagina>
 
       <div className="solo-impresion">
-        <Documento perfil={perfil} propuesta={propuesta} total={total} valores={valores} />
+        <Documento perfil={marca.perfil} propuesta={propuesta} total={total} valores={valores} />
       </div>
     </>
   )
