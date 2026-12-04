@@ -1,6 +1,7 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { Almacen } from './almacen'
-import { CLAVE_PERFIL, esPerfil, perfilDeArranque, perfilVacio } from './perfil'
+import { crearRespaldo } from './archivoDeRespaldo'
+import { CLAVE_PERFIL, esPerfil, leerArchivoMarca, perfilDeArranque, perfilVacio } from './perfil'
 
 const empresa = { nombre: 'Taller Zafranova', correo: 'hola@example.invalid', telefono: '555 0101' }
 const png =
@@ -77,5 +78,86 @@ describe('perfil v2', () => {
     expect(esPerfil({ ...empresa, colorDocumento: '#777777' })).toBe(false)
     expect(esPerfil({ ...empresa, colorDocumento: '#fff' })).toBe(false)
     expect(esPerfil({ ...empresa, colorDocumento: 'red' })).toBe(false)
+  })
+})
+
+describe('archivo de marca', () => {
+  const archivo = (datos: unknown, herramienta = 'perfil') =>
+    new File([crearRespaldo(herramienta, datos)], 'marca-ejemplo.json', {
+      type: 'application/json',
+    })
+
+  afterEach(() => vi.unstubAllGlobals())
+
+  it('recupera un perfil completo y vuelve a dibujar su logo', async () => {
+    const marca = {
+      ...empresa,
+      nit: '00.482-Q',
+      sitio: 'zafranova.example',
+      colorDocumento: '#235',
+      logo: png,
+      mostrarCredito: false,
+    }
+    const cerrar = vi.fn()
+    const decodificar = vi.fn().mockResolvedValue({ width: 1, height: 1, close: cerrar })
+    const dibujar = vi.fn()
+    vi.stubGlobal('createImageBitmap', decodificar)
+    vi.stubGlobal('document', {
+      createElement: () => ({
+        getContext: () => ({ drawImage: dibujar }),
+        toDataURL: () => png,
+      }),
+    })
+    expect(await leerArchivoMarca(archivo(marca))).toEqual({
+      ok: true,
+      perfil: marca,
+      aviso: '',
+    })
+    expect(decodificar).toHaveBeenCalledWith(expect.objectContaining({ type: 'image/png' }))
+    expect(dibujar).toHaveBeenCalledOnce()
+    expect(cerrar).toHaveBeenCalledOnce()
+  })
+
+  it('rechaza una copia de otro tipo y un JSON dañado', async () => {
+    expect(await leerArchivoMarca(archivo(empresa, 'cotizador'))).toMatchObject({
+      ok: false,
+      motivo: expect.stringContaining('otra herramienta'),
+    })
+    expect(await leerArchivoMarca(new File(['{ roto'], 'marca-rota.json'))).toMatchObject({
+      ok: false,
+    })
+  })
+
+  it('rechaza más de 1 MB antes de llamar a text()', async () => {
+    const text = vi.fn().mockResolvedValue(crearRespaldo('perfil', empresa))
+    expect(await leerArchivoMarca({ size: 1024 * 1024 + 1, text })).toMatchObject({
+      ok: false,
+      motivo: expect.stringContaining('1 MB'),
+    })
+    expect(text).not.toHaveBeenCalled()
+  })
+
+  it.each([
+    ['SVG con script', `data:image/svg+xml;base64,${btoa('<svg><script>void 0</script></svg>')}`],
+    ['texto como imagen', `data:image/png;base64,${btoa('Esto es texto')}`],
+    ['PNG con encabezado válido que el navegador no puede abrir', png],
+    ['logo mayor a 200 KB', `data:image/png;base64,${'AAAA'.repeat(52_000)}`],
+  ])('rechaza %s', async (_caso, logo) => {
+    vi.stubGlobal('createImageBitmap', vi.fn().mockRejectedValue(new Error('Imagen dañada')))
+    expect(await leerArchivoMarca(archivo({ ...empresa, logo }))).toMatchObject({
+      ok: false,
+      motivo: expect.stringMatching(/imagen|200 KB/),
+    })
+  })
+
+  it('cambia un color sin contraste por negro y acorta los textos importados', async () => {
+    const resultado = await leerArchivoMarca(
+      archivo({ ...empresa, nombre: 'A'.repeat(500), colorDocumento: '#fff' }),
+    )
+    expect(resultado).toMatchObject({
+      ok: true,
+      aviso: expect.stringContaining('negro'),
+      perfil: { nombre: 'A'.repeat(120), colorDocumento: undefined },
+    })
   })
 })
