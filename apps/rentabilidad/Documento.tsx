@@ -18,6 +18,7 @@ export function Documento({ perfil, analisis, resultado }: Props) {
     <article className="doc doc-carta">
       <MembreteDeMarca
         perfil={perfil}
+        admiteTemporada
         tipo="Precio y rentabilidad"
         renglones={[formatearFecha(hoyISO()), analisis.producto]}
       />

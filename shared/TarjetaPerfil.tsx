@@ -1,5 +1,5 @@
 import { Building2 } from 'lucide-react'
-import { type ChangeEvent, useEffect, useRef, useState } from 'react'
+import { type ChangeEvent, useEffect, useId, useRef, useState } from 'react'
 import { ArchivoMarca } from './ArchivoMarca'
 import { MembreteDeMarca } from './documento'
 import { prepararLogo } from './logo'
@@ -17,6 +17,7 @@ interface Props {
 /** Los datos que aparecen en el encabezado de los documentos de la empresa. */
 export function TarjetaPerfil({ perfil, cambiar, reemplazar, aviso }: Props) {
   const selector = useRef<HTMLInputElement>(null)
+  const ayudaTemporada = useId()
   const solicitud = useRef(0)
   const [errorLogo, setErrorLogo] = useState('')
   const [color, setColor] = useState(perfil.colorDocumento ?? '')
@@ -144,6 +145,19 @@ export function TarjetaPerfil({ perfil, cambiar, reemplazar, aviso }: Props) {
         />
         <span>Mostrar «Hecho con H&J Open» en mis documentos</span>
       </label>
+
+      <label className={estilos.casilla}>
+        <input
+          type="checkbox"
+          checked={perfil.edicionTemporada}
+          aria-describedby={ayudaTemporada}
+          onChange={(e) => cambiar({ edicionTemporada: e.target.checked })}
+        />
+        <span>Edición Temporada en mis documentos</span>
+      </label>
+      <p id={ayudaTemporada} className="ui-ayuda">
+        Se imprime en el Cotizador, la Propuesta y Precio y rentabilidad.
+      </p>
 
       <section aria-label="Vista previa del encabezado" className={estilos.vista}>
         <h3 className="ui-rotulo">Vista previa del encabezado</h3>

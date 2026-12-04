@@ -3,7 +3,12 @@ import type { Almacen } from './almacen'
 import { crearRespaldo } from './archivoDeRespaldo'
 import { CLAVE_PERFIL, esPerfil, leerArchivoMarca, perfilDeArranque, perfilVacio } from './perfil'
 
-const empresa = { nombre: 'Taller Zafranova', correo: 'hola@example.invalid', telefono: '555 0101' }
+const empresa = {
+  ...perfilVacio(),
+  nombre: 'Taller Zafranova',
+  correo: 'hola@example.invalid',
+  telefono: '555 0101',
+}
 const png =
   'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aY2cAAAAASUVORK5CYII='
 
@@ -14,7 +19,7 @@ function almacenCon(datos: Record<string, unknown>): Almacen {
   }
 }
 
-describe('perfil v2', () => {
+describe('perfil v3', () => {
   it('lee el perfil de marca guardado y lo antepone al anterior', () => {
     const marca = {
       ...empresa,
@@ -25,10 +30,10 @@ describe('perfil v2', () => {
       mostrarCredito: false,
     }
     const almacen = almacenCon({
-      'herramientas:perfil:v2': marca,
+      'herramientas:perfil:v3': marca,
       'herramientas:perfil:v1': perfilVacio(),
     })
-    expect(CLAVE_PERFIL).toBe('herramientas:perfil:v2')
+    expect(CLAVE_PERFIL).toBe('herramientas:perfil:v3')
     expect(esPerfil(marca)).toBe(true)
     expect(perfilDeArranque(almacen)).toEqual(marca)
   })
@@ -78,6 +83,33 @@ describe('perfil v2', () => {
     expect(esPerfil({ ...empresa, colorDocumento: '#777777' })).toBe(false)
     expect(esPerfil({ ...empresa, colorDocumento: '#fff' })).toBe(false)
     expect(esPerfil({ ...empresa, colorDocumento: 'red' })).toBe(false)
+  })
+})
+
+describe('sello de temporada', () => {
+  it('empieza apagado y solo guarda un valor booleano', () => {
+    expect(perfilVacio()).toHaveProperty('edicionTemporada', false)
+    expect(esPerfil({ ...empresa, edicionTemporada: 'sí' })).toBe(false)
+  })
+
+  it('migra el perfil v2 con sus datos, su logo, y el sello apagado', () => {
+    const { edicionTemporada: _sello, ...identidad } = empresa
+    const anterior = { ...identidad, logo: png, colorDocumento: '#235', mostrarCredito: false }
+    const almacen = almacenCon({ 'herramientas:perfil:v2': anterior })
+    expect(CLAVE_PERFIL).toBe('herramientas:perfil:v3')
+    expect(perfilDeArranque(almacen)).toEqual({ ...anterior, edicionTemporada: false })
+  })
+
+  it('conserva la preferencia del sello cuando se carga un archivo nuevo', async () => {
+    const datos = { ...empresa, edicionTemporada: true }
+    const archivo = new File([crearRespaldo('perfil', datos)], 'marca-ejemplo.json')
+    expect(await leerArchivoMarca(archivo)).toMatchObject({ ok: true, perfil: datos })
+  })
+
+  it('carga un archivo anterior al sello con la casilla apagada', async () => {
+    const { edicionTemporada: _sello, ...identidad } = empresa
+    const archivo = new File([crearRespaldo('perfil', identidad)], 'marca-anterior.json')
+    expect(await leerArchivoMarca(archivo)).toMatchObject({ ok: true, perfil: empresa })
   })
 })
 
