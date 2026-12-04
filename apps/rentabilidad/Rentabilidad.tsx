@@ -1,4 +1,5 @@
 import { Plus, Printer, RotateCcw, Trash2 } from 'lucide-react'
+import { almacenDelNavegador } from '../../shared/almacen'
 import { formatearDinero } from '../../shared/dinero'
 import { BarraDePartes, type Parte } from '../../shared/graficos'
 import { imprimirConTitulo } from '../../shared/imprimir'
@@ -23,6 +24,7 @@ import { calcular, type Resultado } from './calculo'
 import { Documento } from './Documento'
 import {
   type Analisis,
+  analisisDeArranque,
   analisisInicial,
   CLAVE_GUARDADO,
   type Costo,
@@ -30,7 +32,9 @@ import {
   describirUnidades,
   esAnalisis,
   type Modo,
+  migrarAnalisis,
 } from './modelo'
+import { Promocion } from './Promocion'
 import estilos from './rentabilidad.module.css'
 
 const MODOS: ReadonlyArray<{ valor: Modo; texto: string }> = [
@@ -42,7 +46,7 @@ export default function Rentabilidad() {
   const marca = usePerfil()
   const [analisis, setAnalisis] = useGuardadoLocal<Analisis>(
     CLAVE_GUARDADO,
-    analisisInicial,
+    () => analisisDeArranque(almacenDelNavegador()),
     esAnalisis,
   )
   const resultado = calcular(analisis)
@@ -197,6 +201,14 @@ export default function Rentabilidad() {
           </Indicadores>
         </div>
 
+        {resultado.precio > 0 && (
+          <Promocion
+            resultado={resultado}
+            descuento={analisis.descuentoPromocion}
+            alCambiar={(descuentoPromocion) => cambiar({ descuentoPromocion })}
+          />
+        )}
+
         {resultado.precio > 0 && resultado.gananciaPorUnidad >= 0 && (
           <Tarjeta titulo="En qué se va cada venta" className={estilos.reparto}>
             <BarraDePartes
@@ -213,6 +225,7 @@ export default function Rentabilidad() {
           herramienta="rentabilidad"
           datos={analisis}
           esValido={esAnalisis}
+          migrar={migrarAnalisis}
           alCargar={setAnalisis}
         />
       </Pagina>
