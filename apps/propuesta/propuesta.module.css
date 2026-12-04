@@ -1,6 +1,6 @@
 .entregable {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 150px 32px;
+  grid-template-columns: minmax(0, 1fr) 150px 44px;
   gap: 8px;
   align-items: center;
   margin-bottom: 8px;
@@ -14,7 +14,7 @@
 .cabeceraPagos,
 .pago {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 84px 140px 32px;
+  grid-template-columns: minmax(0, 1fr) 84px 140px 44px;
   gap: 8px;
   align-items: center;
 }
@@ -55,7 +55,7 @@
 
 @media (max-width: 640px) {
   .entregable {
-    grid-template-columns: minmax(0, 1fr) 96px 32px;
+    grid-template-columns: minmax(0, 1fr) 96px 44px;
   }
 
   .cabeceraPagos {
@@ -64,7 +64,7 @@
 
   /* El valor baja a su propio renglón para que el concepto tenga espacio. */
   .pago {
-    grid-template-columns: minmax(0, 1fr) 64px 32px;
+    grid-template-columns: minmax(0, 1fr) 64px 44px;
     grid-template-areas:
       'concepto porcentaje quitar'
       'valor valor .';

@@ -3,7 +3,7 @@
 .cabecera,
 .fila {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 76px 130px 130px 32px;
+  grid-template-columns: minmax(0, 1fr) 76px 130px 130px 44px;
   gap: 8px;
   align-items: center;
 }
@@ -65,10 +65,9 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* El campo del impuesto va dentro del renglón de totales: más bajo que un campo normal. */
+/* El campo del impuesto va dentro del renglón de totales. */
 input.impuesto {
   width: 72px;
-  height: 34px;
   padding: 4px 8px;
   text-align: right;
 }
@@ -98,7 +97,7 @@ input.impuesto {
   }
 
   .fila {
-    grid-template-columns: 1fr 1fr 32px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px;
     grid-template-areas:
       'descripcion descripcion quitar'
       'cantidad precio .'

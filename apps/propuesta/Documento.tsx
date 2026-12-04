@@ -1,5 +1,5 @@
 import { formatearDinero } from '../../shared/dinero'
-import { Membrete } from '../../shared/documento'
+import { CreditoDocumento, MembreteDeMarca } from '../../shared/documento'
 import { formatearFecha } from '../../shared/fecha'
 import { aPositivo, formatearNumero } from '../../shared/numero'
 import type { Perfil } from '../../shared/perfil'
@@ -17,14 +17,12 @@ interface Props {
 export function Documento({ perfil, propuesta, total, valores }: Props) {
   const { cliente } = propuesta
   const emisor = perfil.nombre || 'Tu empresa'
-  const contacto = [perfil.correo, perfil.telefono].filter(Boolean).join(' · ')
   const entregables = propuesta.entregables.filter((e) => e.descripcion.trim() || e.plazo.trim())
 
   return (
-    <article className="doc">
-      <Membrete
-        marca={emisor}
-        detalle={contacto}
+    <article className="doc doc-carta">
+      <MembreteDeMarca
+        perfil={perfil}
         tipo="PROPUESTA DE SERVICIOS"
         renglones={[
           propuesta.numero,
@@ -115,6 +113,7 @@ export function Documento({ perfil, propuesta, total, valores }: Props) {
           <p className="doc-suave">Acepto la propuesta. Firma y fecha</p>
         </div>
       </div>
+      <CreditoDocumento perfil={perfil} />
     </article>
   )
 }

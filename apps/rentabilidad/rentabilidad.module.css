@@ -6,7 +6,7 @@
 
 .costo {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 120px 32px;
+  grid-template-columns: minmax(0, 1fr) 120px 44px;
   gap: 8px;
   align-items: center;
   margin-bottom: 8px;
@@ -78,6 +78,6 @@
   }
 
   .costo {
-    grid-template-columns: minmax(0, 1fr) 96px 32px;
+    grid-template-columns: minmax(0, 1fr) 96px 44px;
   }
 }

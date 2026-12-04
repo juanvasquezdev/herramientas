@@ -25,7 +25,7 @@ import { Documento } from './Documento'
 type CampoSimple = 'numero' | 'fecha' | 'validez' | 'impuesto' | 'notas'
 
 export default function Cotizador() {
-  const [perfil, setPerfil] = usePerfil()
+  const marca = usePerfil()
   // Toda la cotización vive en un solo objeto para guardarla y leerla de una vez.
   const [cotizacion, setCotizacion] = useGuardadoLocal<Cotizacion>(
     CLAVE_GUARDADO,
@@ -76,7 +76,7 @@ export default function Cotizador() {
         </Encabezado>
 
         <div className="ui-columnas">
-          <TarjetaPerfil perfil={perfil} alCambiar={setPerfil} />
+          <TarjetaPerfil {...marca} />
 
           <Tarjeta titulo="Cliente" icono={<User size={15} aria-hidden />}>
             <Campo
@@ -243,7 +243,7 @@ export default function Cotizador() {
       </Pagina>
 
       <div className="solo-impresion">
-        <Documento perfil={perfil} cotizacion={cotizacion} totales={totales} />
+        <Documento perfil={marca.perfil} cotizacion={cotizacion} totales={totales} />
       </div>
     </>
   )

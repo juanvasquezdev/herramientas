@@ -2,7 +2,7 @@ import { campoDe, expect, test } from './apoyo'
 
 test('el cotizador suma, cobra el impuesto y recuerda todo al recargar', async ({ page }) => {
   await page.goto('/cotizador')
-  await campoDe(page, 'Tu empresa', 'Nombre').fill('Taller Creativo')
+  await campoDe(page, 'Tu marca', 'Nombre').fill('Taller Zafranova')
   await campoDe(page, 'Cliente', 'Nombre').fill('Marta Ruiz')
   await page.getByLabel('Descripción del ítem 1').fill('Página web')
   await page.getByLabel('Precio del ítem 1').fill('800000')
@@ -24,10 +24,10 @@ test('el cotizador suma, cobra el impuesto y recuerda todo al recargar', async (
 
 test('los datos de la empresa se escriben una vez y sirven en la propuesta', async ({ page }) => {
   await page.goto('/cotizador')
-  await campoDe(page, 'Tu empresa', 'Nombre').fill('Taller Creativo')
+  await campoDe(page, 'Tu marca', 'Nombre').fill('Taller Zafranova')
 
   await page.goto('/propuesta')
-  await expect(campoDe(page, 'Tu empresa', 'Nombre')).toHaveValue('Taller Creativo')
+  await expect(campoDe(page, 'Tu marca', 'Nombre')).toHaveValue('Taller Zafranova')
 })
 
 test('la propuesta reparte el valor en pagos que suman exacto', async ({ page }) => {
