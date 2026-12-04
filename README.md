@@ -1,6 +1,6 @@
 # Herramientas
 
-Ocho herramientas pequeñas para negocios y deporte. Cada una resuelve una tarea concreta, corre en el navegador, no pide cuenta y guarda los datos en el equipo de quien la usa.
+Nueve herramientas gratuitas para negocios y deporte. Cada una resuelve una tarea concreta, corre en el navegador, no pide cuenta y guarda los datos en el equipo de quien la usa.
 
 Todas viven en un solo sitio: una página de inicio y una ruta por herramienta.
 
@@ -8,7 +8,7 @@ Todas viven en un solo sitio: una página de inicio y una ruta por herramienta.
 
 | Tema claro | Tema oscuro |
 |---|---|
-| ![El inicio en tema claro, con las ocho herramientas](docs/inicio-claro.png) | ![El inicio en tema oscuro](docs/inicio-oscuro.png) |
+| ![El inicio en tema claro, con las nueve herramientas](docs/inicio-claro.png) | ![El inicio en tema oscuro, con las nueve herramientas](docs/inicio-oscuro.png) |
 
 ## Qué hay
 
@@ -16,7 +16,8 @@ Todas viven en un solo sitio: una página de inicio y una ruta por herramienta.
 |---|---|---|---|
 | **Cotizador** | Armar una cotización con ítems e impuesto y exportarla en PDF. | [/cotizador](https://juanvasquez-herramientas.vercel.app/cotizador) | [`apps/cotizador`](apps/cotizador) |
 | **Propuesta de servicios** | Dejar por escrito alcance, entregables, valor y forma de pago, lista para firmar. | [/propuesta](https://juanvasquez-herramientas.vercel.app/propuesta) | [`apps/propuesta`](apps/propuesta) |
-| **Precio y rentabilidad** | Saber a cómo vender para cubrir costos y ganar el margen que se quiere. | [/rentabilidad](https://juanvasquez-herramientas.vercel.app/rentabilidad) | [`apps/rentabilidad`](apps/rentabilidad) |
+| **Precio y rentabilidad** | Calcular el precio, el margen y el punto de equilibrio y sacar una hoja en PDF. | [/rentabilidad](https://juanvasquez-herramientas.vercel.app/rentabilidad) | [`apps/rentabilidad`](apps/rentabilidad) |
+| **Diagnóstico de pérdidas** | Estimar con tus cifras las pérdidas por fiado, caja, inventario y cuentas a mano. | `/diagnostico` en esta versión | [`apps/diagnostico`](apps/diagnostico) |
 | **Registro de marcas** | Llevar las marcas de un atleta por prueba y ver la progresión. | [/marcas](https://juanvasquez-herramientas.vercel.app/marcas) | [`apps/marcas`](apps/marcas) |
 | **Planificador de cargas** | Planear la semana de fuerza y compararla con la anterior. | [/cargas](https://juanvasquez-herramientas.vercel.app/cargas) | [`apps/cargas`](apps/cargas) |
 | **Análisis de salto en video** | Medir ángulos y tiempo de contacto de un salto, cuadro por cuadro. | [/biomecanica](https://juanvasquez-herramientas.vercel.app/biomecanica) | [`apps/biomecanica`](apps/biomecanica) |
@@ -24,6 +25,8 @@ Todas viven en un solo sitio: una página de inicio y una ruta por herramienta.
 | **Control por gestos** | Manejar un reproductor, diapositivas o una pizarra con la mano frente a la cámara. | [/gestos](https://juanvasquez-herramientas.vercel.app/gestos) | [`apps/gestos`](apps/gestos) |
 
 Cada carpeta tiene su propio README con el problema que resuelve, una captura y las decisiones que se tomaron.
+
+**Tu marca** reúne el logo, el nombre, el NIT, el sitio y el contacto para imprimir documentos en Cotizador, Propuesta de servicios, Precio y rentabilidad y Diagnóstico de pérdidas. Se guarda en el navegador y se puede editar desde cualquiera de esas herramientas.
 
 ## Correrlo
 
@@ -89,7 +92,7 @@ Dentro de cada herramienta el código se parte igual:
 
 - **Un solo sitio y no un proyecto por herramienta.** Se instala y se despliega una vez, y el código repetido (formato de plata, guardado, botones, gráficos) existe en un solo lugar.
 - **Cada herramienta se carga cuando se abre.** El registro usa `lazy()`, así la página de inicio no baja el código de las demás. Las dos que usan visión por computador pesan varios megas y solo los paga quien las abre.
-- **Los datos se quedan en el navegador.** No hay servidor ni base de datos. Para una herramienta que usa una sola persona en su equipo es suficiente y no hay nada que proteger ni que pagar. Como el navegador puede borrar esos datos, las herramientas que guardan trabajo dejan descargar una copia.
+- **Los datos de uso se quedan en el navegador.** Las herramientas que ofrecen la descarga de una copia de seguridad permiten conservar su trabajo en otro lugar si el navegador borra los datos.
 - **Lo guardado se valida al leerlo y tiene versión.** Si el dato está dañado, la herramienta arranca limpia en vez de romperse. Si es de una versión anterior, se migra.
 - **Las cuentas se prueban sin navegador.** Como la lógica no depende de React, las más de 250 pruebas corren en segundos.
 - **El PDF sale de la impresión del navegador.** Una hoja de estilos de impresión muestra el documento y oculta el formulario. No hace falta ninguna librería de PDF.
@@ -109,7 +112,7 @@ Dentro de cada herramienta el código se parte igual:
 3. Usar lo de `shared/` en vez de copiar: `Pagina`, `Tarjeta`, `Campo`, `Boton`, `useGuardadoLocal`, `formatearDinero`.
 4. Agregarla en `src/herramientas.ts` con su categoría, su ícono y un nombre corto. Con eso ya tiene ruta, color, lugar en el inicio y en la barra de abajo, y entra a las pruebas de punta a punta.
 5. Escribir su `README.md` con el problema que resuelve y una captura.
-6. `npm run check` en verde antes del commit.
+6. `npm run check` y `npm run e2e` en verde antes del commit.
 
 Un cuidado con los nombres: dos archivos de la misma carpeta no pueden llamarse igual cambiando solo mayúsculas (`Gestos.tsx` y `gestos.ts`). En Linux son dos archivos; en Windows y en macOS son el mismo, y los imports se cruzan.
 
