@@ -3,7 +3,7 @@
 .cabecera,
 .fila {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 76px 130px 130px 44px;
+  grid-template-columns: minmax(0, 1fr) 76px 130px 84px 130px 44px;
   gap: 8px;
   align-items: center;
 }
@@ -22,7 +22,8 @@
 }
 
 /* Rótulo de cantidad y precio: solo se ve en celular, donde no hay cabecera. */
-.rotulo {
+.rotulo,
+.descuento :global(.ui-etiqueta) {
   display: none;
   margin-bottom: 2px;
   font-size: 0.6875rem;
@@ -30,6 +31,22 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--texto-suave);
+}
+
+.descuento :global(.ui-campo) {
+  margin: 0;
+}
+
+.descuentoTotal {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: min(100%, 380px);
+  margin: 18px 0 0 auto;
+}
+
+.tablaDocumento td {
+  overflow-wrap: anywhere;
 }
 
 .derecha,
@@ -92,16 +109,17 @@ input.impuesto {
     display: none;
   }
 
-  .rotulo {
+  .rotulo,
+  .descuento :global(.ui-etiqueta) {
     display: block;
   }
 
   .fila {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) 44px;
     grid-template-areas:
-      'descripcion descripcion quitar'
-      'cantidad precio .'
-      'total total .';
+      'descripcion descripcion descripcion quitar'
+      'cantidad precio precio precio'
+      'descuento descuento total total';
     align-items: end;
     margin-bottom: 14px;
     padding-bottom: 14px;
@@ -118,6 +136,10 @@ input.impuesto {
 
   .precio {
     grid-area: precio;
+  }
+
+  .descuento {
+    grid-area: descuento;
   }
 
   .totalFila {

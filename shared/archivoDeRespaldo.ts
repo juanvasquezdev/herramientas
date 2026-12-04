@@ -30,6 +30,7 @@ export function leerRespaldo<T>(
   texto: string,
   herramienta: string,
   esValido: (dato: unknown) => dato is T,
+  migrar?: (dato: unknown) => T | null,
 ): ResultadoRespaldo<T> {
   let crudo: unknown
   try {
@@ -50,6 +51,8 @@ export function leerRespaldo<T>(
     return { ok: false, motivo: 'Esta copia es de otra herramienta.' }
   }
   if (!esValido(crudo.datos)) {
+    const anterior = migrar?.(crudo.datos)
+    if (anterior != null) return { ok: true, datos: anterior }
     return {
       ok: false,
       motivo: 'La copia está dañada o es de una versión que ya no se puede leer.',
