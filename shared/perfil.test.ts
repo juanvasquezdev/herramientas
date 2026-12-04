@@ -9,7 +9,9 @@ function almacenCon(datos: Record<string, string>): Almacen {
 describe('esPerfil', () => {
   it('acepta un perfil vacío y uno lleno', () => {
     expect(esPerfil(perfilVacio())).toBe(true)
-    expect(esPerfil({ nombre: 'Taller', correo: 'hola@taller.co', telefono: '300' })).toBe(true)
+    expect(
+      esPerfil({ ...perfilVacio(), nombre: 'Taller', correo: 'hola@taller.co', telefono: '300' }),
+    ).toBe(true)
   })
 
   it('rechaza lo que no tiene los tres textos', () => {
@@ -29,6 +31,7 @@ describe('perfilDelCotizadorViejo', () => {
       nombre: 'Taller',
       correo: 'hola@taller.co',
       telefono: '300',
+      edicionTemporada: false,
     })
   })
 

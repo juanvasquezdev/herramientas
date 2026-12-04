@@ -1,3 +1,4 @@
+import { CLAVE_PERFIL } from '../shared/perfil'
 import { campoDe, expect, test } from './apoyo'
 
 const archivoLogo = 'e2e/marca.png'
@@ -61,15 +62,15 @@ test('la marca del cotizador aparece en las hojas y se puede quitar', async ({ p
 test('si el logo no cabe en el navegador, los datos de la marca sí se guardan', async ({
   page,
 }) => {
-  await page.addInitScript(() => {
+  await page.addInitScript((clavePerfil) => {
     const guardar = Storage.prototype.setItem
     Storage.prototype.setItem = function (clave, valor) {
-      if (clave === 'herramientas:perfil:v2' && JSON.parse(valor).logo) {
+      if (clave === clavePerfil && JSON.parse(valor).logo) {
         throw new DOMException('Sin espacio para el logo', 'QuotaExceededError')
       }
       guardar.call(this, clave, valor)
     }
-  })
+  }, CLAVE_PERFIL)
   await page.goto('/cotizador')
   await expect(page.getByRole('heading', { name: 'Tu marca' })).toBeVisible({ timeout: 2500 })
   await campoDe(page, 'Tu marca', 'Nombre').fill(nombre)
