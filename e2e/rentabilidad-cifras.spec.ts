@@ -22,6 +22,7 @@ for (const ancho of [390, 1360, 1440]) {
     await fijos.fill('0')
     await unidades.fill('1')
     await expect(indicadores.first()).toContainText('$999.999.999,99')
+    await expect(indicadores.last()).toContainText('Vendiendo 1 unidad.', { timeout: 2500 })
     await page.evaluate(() => document.fonts.ready.then(() => undefined))
 
     for (const tarjeta of await indicadores.all()) {

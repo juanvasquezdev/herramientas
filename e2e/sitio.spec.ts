@@ -6,6 +6,15 @@ test('el inicio muestra todas las herramientas del registro', async ({ page }) =
   // Se busca dentro del contenido: la barra de abajo también tiene un enlace por herramienta.
   const contenido = page.getByRole('main')
   await expect(contenido.getByRole('heading', { level: 1, name: 'Herramientas' })).toBeVisible()
+  await expect(contenido).not.toContainText('herramientas pequeñas', { timeout: 2500 })
+  const filtros = contenido
+    .getByRole('group', { name: 'Filtrar por categoría' })
+    .getByRole('button')
+  for (const filtro of await filtros.all()) {
+    expect(
+      await filtro.evaluate((elemento: HTMLElement) => elemento.offsetHeight),
+    ).toBeGreaterThanOrEqual(44)
+  }
   for (const { nombre } of herramientas) {
     await expect(contenido.getByRole('link', { name: nombre })).toBeVisible()
   }
