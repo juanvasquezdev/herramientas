@@ -1,3 +1,14 @@
+import { fraccionPositiva, redondearDivision } from './numero'
+
+export function pesosACentavos(valor: string | number): bigint {
+  const { numerador, denominador } = fraccionPositiva(valor)
+  return redondearDivision(numerador * 100n, denominador)
+}
+
+export function centavosAPesos(centavos: bigint): number {
+  return Number(centavos / 100n) + Number(centavos % 100n) / 100
+}
+
 const formato = new Intl.NumberFormat('es-CO', {
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,

@@ -14,6 +14,32 @@ export function aPositivo(valor: string | number): number {
   return Math.max(0, aNumero(valor))
 }
 
+/** Un decimal editable, con coma o punto y sin separadores de miles. */
+export function esDecimalEntreCeroY(valor: unknown, maximo = Number.MAX_VALUE): valor is string {
+  return (
+    typeof valor === 'string' &&
+    (valor === '' ||
+      (/^(?:\d+(?:[.,]\d*)?|[.,]\d+)$/.test(valor) && Number(valor.replace(',', '.')) <= maximo))
+  )
+}
+
+/** Representa un decimal no negativo sin operar en coma flotante. */
+export function fraccionPositiva(valor: string | number) {
+  const [mantisa = '0', exponente = '0'] = String(aPositivo(valor)).split('e')
+  const [entero, decimal = ''] = mantisa.split('.')
+  const escala = Number(exponente) - decimal.length
+  const digitos = BigInt(entero + decimal)
+  return {
+    numerador: escala > 0 ? digitos * 10n ** BigInt(escala) : digitos,
+    denominador: escala < 0 ? 10n ** BigInt(-escala) : 1n,
+  }
+}
+
+/** Divide enteros y redondea una mitad hacia arriba. */
+export function redondearDivision(numerador: bigint, denominador: bigint): bigint {
+  return (2n * numerador + denominador) / (2n * denominador)
+}
+
 /**
  * Redondea a `decimales` cifras (dos por defecto).
  *

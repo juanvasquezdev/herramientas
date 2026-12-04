@@ -8,6 +8,7 @@ interface Props<T> {
   herramienta: string
   datos: T
   esValido: (dato: unknown) => dato is T
+  migrar?: (dato: unknown) => T | null
   alCargar: (datos: T) => void
 }
 
@@ -15,7 +16,7 @@ interface Props<T> {
  * El pie de cada herramienta: recuerda dónde quedan los datos y deja sacar una copia o
  * cargar una que se hizo en otro equipo.
  */
-export function Respaldo<T>({ herramienta, datos, esValido, alCargar }: Props<T>) {
+export function Respaldo<T>({ herramienta, datos, esValido, migrar, alCargar }: Props<T>) {
   const selector = useRef<HTMLInputElement>(null)
   const [mensaje, setMensaje] = useState('')
 
@@ -34,7 +35,7 @@ export function Respaldo<T>({ herramienta, datos, esValido, alCargar }: Props<T>
     evento.target.value = ''
     if (!archivo) return
 
-    const resultado = leerRespaldo(await archivo.text(), herramienta, esValido)
+    const resultado = leerRespaldo(await archivo.text(), herramienta, esValido, migrar)
     if (!resultado.ok) {
       setMensaje(resultado.motivo)
       return

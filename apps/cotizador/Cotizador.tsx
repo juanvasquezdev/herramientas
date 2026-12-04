@@ -1,13 +1,24 @@
 import { Download, FilePlus2, Plus, Trash2, User } from 'lucide-react'
 import { almacenDelNavegador } from '../../shared/almacen'
+import { CampoDescuento } from '../../shared/CampoDescuento'
 import { formatearDinero } from '../../shared/dinero'
 import { imprimirConTitulo } from '../../shared/imprimir'
 import { cambiarEnLista, quitarDeLista } from '../../shared/lista'
 import { Respaldo } from '../../shared/Respaldo'
 import { TarjetaPerfil } from '../../shared/TarjetaPerfil'
-import { Boton, Campo, CampoArea, Encabezado, Pagina, Tarjeta } from '../../shared/ui'
+import {
+  Aviso,
+  Boton,
+  Campo,
+  CampoArea,
+  CampoSelect,
+  Encabezado,
+  Pagina,
+  Tarjeta,
+} from '../../shared/ui'
 import { useGuardadoLocal } from '../../shared/useGuardadoLocal'
 import { usePerfil } from '../../shared/usePerfil'
+import { esUnoDe } from '../../shared/validar'
 import { calcularTotales, totalItem } from './calculo'
 import {
   CLAVE_GUARDADO,
@@ -17,7 +28,9 @@ import {
   esCotizacion,
   type Item,
   itemVacio,
+  migrarCotizacion,
   nuevaCotizacion,
+  TIPOS_DESCUENTO,
 } from './cotizacion'
 import estilos from './cotizador.module.css'
 import { Documento } from './Documento'
@@ -32,8 +45,9 @@ export default function Cotizador() {
     () => cotizacionDeArranque(almacenDelNavegador()),
     esCotizacion,
   )
-  const { cliente, items } = cotizacion
-  const totales = calcularTotales(items, cotizacion.impuesto)
+  const { cliente, items, descuentoTotal } = cotizacion
+  const totales = calcularTotales(items, cotizacion.impuesto, descuentoTotal)
+  const enPesos = descuentoTotal.tipo === 'pesos'
 
   const cambiar = (campo: CampoSimple, valor: string) =>
     setCotizacion((prev) => ({ ...prev, [campo]: valor }))
@@ -131,6 +145,7 @@ export default function Cotizador() {
             <span>Descripción</span>
             <span>Cant.</span>
             <span>Precio</span>
+            <span>Desc. %</span>
             <span className={estilos.derecha}>Total</span>
             <span />
           </div>
@@ -144,7 +159,7 @@ export default function Cotizador() {
                 placeholder="Servicio o producto"
                 aria-label={`Descripción del ítem ${indice + 1}`}
               />
-              {/* En celular la cabecera de la tabla se oculta y cada número muestra su rótulo. */}
+              {/* En celular la cabecera se oculta y cada número muestra su rótulo. */}
               <div className={estilos.cantidad}>
                 <span className={estilos.rotulo} aria-hidden>
                   Cant.
@@ -176,6 +191,15 @@ export default function Cotizador() {
                   aria-label={`Precio del ítem ${indice + 1}`}
                 />
               </div>
+              <div className={estilos.descuento}>
+                <CampoDescuento
+                  etiqueta="Desc. %"
+                  nombreAccesible={`Desc. % del ítem ${indice + 1}`}
+                  valor={item.descuento}
+                  maximo={100}
+                  alCambiar={(descuento) => cambiarItem(item.id, { descuento })}
+                />
+              </div>
               <output className={estilos.totalFila}>{formatearDinero(totalItem(item))}</output>
               <Boton
                 variante="icono"
@@ -193,11 +217,50 @@ export default function Cotizador() {
             <Plus size={14} aria-hidden /> Agregar ítem
           </Boton>
 
+          <div className={estilos.descuentoTotal}>
+            <CampoSelect
+              etiqueta="Tipo de descuento total"
+              value={descuentoTotal.tipo}
+              onChange={(e) => {
+                const tipo = e.target.value
+                if (esUnoDe(tipo, TIPOS_DESCUENTO)) {
+                  setCotizacion((prev) => ({ ...prev, descuentoTotal: { tipo, valor: '' } }))
+                }
+              }}
+            >
+              <option value="porcentaje">Porcentaje (%)</option>
+              <option value="pesos">Pesos ($)</option>
+            </CampoSelect>
+            <CampoDescuento
+              key={descuentoTotal.tipo}
+              etiqueta={enPesos ? 'Descuento total en pesos' : 'Descuento total (%)'}
+              valor={descuentoTotal.valor}
+              maximo={enPesos ? undefined : 100}
+              alCambiar={(valor) =>
+                setCotizacion((prev) => ({
+                  ...prev,
+                  descuentoTotal: { ...prev.descuentoTotal, valor },
+                }))
+              }
+            />
+          </div>
+          {totales.descuentoTopado && (
+            <Aviso>
+              El descuento supera el subtotal. Se aplicó un descuento por el valor del subtotal.
+            </Aviso>
+          )}
+
           <dl className={estilos.totales}>
             <div>
               <dt>Subtotal</dt>
               <dd>{formatearDinero(totales.subtotal)}</dd>
             </div>
+            {totales.descuento > 0 && (
+              <div>
+                <dt>Descuento</dt>
+                <dd>{formatearDinero(-totales.descuento)}</dd>
+              </div>
+            )}
             <div>
               <dt>
                 <label htmlFor="cotizador-impuesto">Impuesto (%)</label>
@@ -238,6 +301,7 @@ export default function Cotizador() {
           herramienta="cotizador"
           datos={cotizacion}
           esValido={esCotizacion}
+          migrar={migrarCotizacion}
           alCargar={setCotizacion}
         />
       </Pagina>

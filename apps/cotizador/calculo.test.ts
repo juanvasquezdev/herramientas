@@ -2,6 +2,22 @@ import { describe, expect, it } from 'vitest'
 import { calcularTotales, precioUnitario, totalItem } from './calculo'
 
 describe('totalItem', () => {
+  it.each([
+    ['0', 1000],
+    ['10', 900],
+    ['100', 0],
+    ['', 1000],
+    ['-1', 1000],
+    ['101', 1000],
+  ])('aplica un descuento de línea de %s %% solo si es válido', (descuento, esperado) => {
+    const item = { cantidad: '2', precio: '500', descuento }
+    expect(totalItem(item)).toBe(esperado)
+  })
+
+  it('redondea la línea descontada a centavos incluso cerca de mil millones', () => {
+    const item = { cantidad: '1', precio: '999999999,95', descuento: '10' }
+    expect(totalItem(item)).toBe(899999999.96)
+  })
   it('multiplica cantidad por precio', () => {
     expect(totalItem({ cantidad: '3', precio: '25000' })).toBe(75000)
   })
@@ -37,13 +53,34 @@ describe('precioUnitario', () => {
 })
 
 describe('calcularTotales', () => {
+  it.each([
+    ['porcentaje', '10', 90, 810, 153.9, 963.9],
+    ['pesos', '100', 100, 800, 152, 952],
+    ['pesos', '950', 900, 0, 0, 0],
+    ['porcentaje', '101', 0, 900, 171, 1071],
+    ['porcentaje', '', 0, 900, 171, 1071],
+    ['pesos', '-10', 0, 900, 171, 1071],
+  ] as const)(
+    'aplica el descuento total (%s %s) antes del impuesto',
+    (tipo, valor, descuento, base, impuesto, total) => {
+      const items = [{ cantidad: '1', precio: '1000', descuento: '10' }]
+      expect(calcularTotales(items, '19', { tipo, valor })).toMatchObject({
+        subtotal: 900,
+        descuento,
+        base,
+        impuesto,
+        total,
+        descuentoTopado: tipo === 'pesos' && valor === '950',
+      })
+    },
+  )
   it('suma las líneas y aplica el 19 %', () => {
     const items = [
       { cantidad: '1', precio: '800000' },
       { cantidad: '2', precio: '100000' },
     ]
 
-    expect(calcularTotales(items, '19')).toEqual({
+    expect(calcularTotales(items, '19')).toMatchObject({
       subtotal: 1000000,
       impuesto: 190000,
       total: 1190000,
@@ -51,7 +88,7 @@ describe('calcularTotales', () => {
   })
 
   it('con impuesto en 0 el total es el subtotal', () => {
-    expect(calcularTotales([{ cantidad: '4', precio: '2500' }], '0')).toEqual({
+    expect(calcularTotales([{ cantidad: '4', precio: '2500' }], '0')).toMatchObject({
       subtotal: 10000,
       impuesto: 0,
       total: 10000,
@@ -67,7 +104,7 @@ describe('calcularTotales', () => {
 
   it('redondea el impuesto a centavos', () => {
     // 999 * 19 % = 189,81
-    expect(calcularTotales([{ cantidad: '1', precio: '999' }], '19')).toEqual({
+    expect(calcularTotales([{ cantidad: '1', precio: '999' }], '19')).toMatchObject({
       subtotal: 999,
       impuesto: 189.81,
       total: 1188.81,
@@ -85,7 +122,7 @@ describe('calcularTotales', () => {
   })
 
   it('una lista sin valores da todo en 0', () => {
-    expect(calcularTotales([{ cantidad: '1', precio: '' }], '19')).toEqual({
+    expect(calcularTotales([{ cantidad: '1', precio: '' }], '19')).toMatchObject({
       subtotal: 0,
       impuesto: 0,
       total: 0,
