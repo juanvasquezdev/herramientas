@@ -4,6 +4,7 @@ import { formatearFecha } from '../../shared/fecha'
 import { aPositivo, formatearNumero } from '../../shared/numero'
 import type { Perfil } from '../../shared/perfil'
 import type { Propuesta } from './modelo'
+import estilos from './propuesta.module.css'
 
 interface Props {
   perfil: Perfil
@@ -20,7 +21,7 @@ export function Documento({ perfil, propuesta, total, valores }: Props) {
   const entregables = propuesta.entregables.filter((e) => e.descripcion.trim() || e.plazo.trim())
 
   return (
-    <article className="doc doc-carta">
+    <article className={`doc doc-carta ${estilos.documento}`}>
       <MembreteDeMarca
         perfil={perfil}
         admiteTemporada

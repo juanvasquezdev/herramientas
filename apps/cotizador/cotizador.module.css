@@ -49,6 +49,48 @@
   overflow-wrap: anywhere;
 }
 
+@media print {
+  /* Conserva el tamaño de letra con muchos ítems y aprovecha el espacio entre filas. */
+  .compacta :global(.doc-encabezado) {
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+  }
+
+  .compacta :global(.doc-logo) {
+    max-height: 56px;
+  }
+
+  .compacta :global(.doc-bloque) {
+    margin-bottom: 10px;
+  }
+
+  .compacta .tablaDocumento th {
+    padding-block: 4px;
+  }
+
+  .compacta .tablaDocumento {
+    margin-block: 8px;
+  }
+
+  .compacta .tablaDocumento td {
+    padding-block: 2px;
+    line-height: 1.25;
+  }
+
+  .compacta :global(.doc-totales) > div {
+    padding-block: 4px;
+  }
+
+  .compacta :global(.doc-notas) {
+    margin-top: 12px;
+    padding-top: 6px;
+  }
+
+  .compacta :global(.doc-credito) {
+    margin-top: 8px;
+  }
+}
+
 .derecha,
 .totalFila {
   text-align: right;

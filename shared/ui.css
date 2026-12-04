@@ -663,6 +663,10 @@ select.ui-entrada {
   min-width: 44px;
 }
 
+[data-categoria='negocio'] .ui-entrada::placeholder {
+  opacity: 1;
+}
+
 /* ---------- Celular ---------- */
 
 @media (max-width: 640px) {

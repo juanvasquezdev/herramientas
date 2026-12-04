@@ -19,7 +19,7 @@ export function Documento({ perfil, cotizacion, totales }: Props) {
   const muestraDescuento = items.some((item) => porcentajeDeDescuento(item.descuento) > 0)
 
   return (
-    <article className="doc doc-carta">
+    <article className={items.length >= 16 ? `doc doc-carta ${estilos.compacta}` : 'doc doc-carta'}>
       <MembreteDeMarca
         perfil={perfil}
         admiteTemporada
