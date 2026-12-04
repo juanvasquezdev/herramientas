@@ -124,3 +124,94 @@ describe('calcular: sin unidades', () => {
     expect(r.fijosSinRepartir).toBe(false)
   })
 })
+
+describe('calcular: promoción', () => {
+  function caso(descuentoPromocion: string, unidades = '100'): Analisis {
+    const analisis = {
+      ...tortas({
+        modo: 'precio',
+        precio: '25000',
+        comision: '3',
+        variables: [{ id: 'a', nombre: 'Material', monto: '15000' }],
+        unidades,
+      }),
+      descuentoPromocion,
+    }
+    return analisis
+  }
+
+  it('compara el caso de $25.000 con 20 % de descuento', () => {
+    // Precio: 25.000 × 0,8 = 20.000. Comisión: 20.000 × 3 % = 600 (normal: 750).
+    // Contribución: 20.000 − 600 − 15.000 = 4.400 (normal: 25.000 − 750 − 15.000 = 9.250).
+    // Fijos por unidad: 300.000 ÷ 100 = 3.000. Ganancia por unidad: 4.400 − 3.000 = 1.400.
+    // Margen: 1.400 ÷ 20.000 = 7 %. Ganancia al mes: 100 × 4.400 − 300.000 = 140.000.
+    // Meta: 100 × 9.250 ÷ 4.400 = 210,227… → 211 unidades, 111 % más.
+    expect(calcular(caso('20')).promocion).toMatchObject({
+      precio: 20000,
+      contribucion: 4400,
+      gananciaPorUnidad: 1400,
+      margen: 7,
+      unidadesParaIgualar: 211,
+      aumentoUnidades: 111,
+      gananciaMensual: 140000,
+    })
+  })
+
+  it('con 0 % conserva las cifras normales', () => {
+    const resultado = calcular(caso('0'))
+    expect(resultado.promocion).toMatchObject({
+      precio: resultado.precio,
+      gananciaPorUnidad: resultado.gananciaPorUnidad,
+      margen: resultado.margen,
+      unidadesParaIgualar: 100,
+      aumentoUnidades: 0,
+      gananciaMensual: resultado.gananciaMensual,
+    })
+  })
+
+  it.each([
+    ['50', 12500],
+    ['33,33', 16667.5],
+    ['99', 250],
+  ])('aplica %s %% al precio', (descuento, precio) => {
+    expect(calcular(caso(descuento)).promocion?.precio).toBe(precio)
+  })
+
+  it('ignora descuentos por fuera del rango y un campo vacío', () => {
+    for (const descuento of ['100', '-1', '']) {
+      expect(calcular(caso(descuento)).promocion).toBeNull()
+    }
+  })
+
+  it('omite la meta si la contribución es negativa o cero', () => {
+    expect(calcular(caso('50')).promocion).toMatchObject({
+      contribucion: -2875,
+      unidadesParaIgualar: null,
+      aumentoUnidades: null,
+    })
+    expect(calcular({ ...caso('40'), comision: '0' }).promocion).toMatchObject({
+      contribucion: 0,
+      unidadesParaIgualar: null,
+    })
+  })
+
+  it('deja solo las cifras por unidad si no hay unidades al mes', () => {
+    expect(calcular(caso('20', '')).promocion).toMatchObject({
+      gananciaPorUnidad: 4400,
+      unidadesParaIgualar: null,
+      aumentoUnidades: null,
+      gananciaMensual: null,
+    })
+  })
+
+  it('usa centavos exactos para no subir una unidad de más', () => {
+    const analisis = {
+      ...caso('50', '3'),
+      precio: '0.20',
+      comision: '0',
+      variables: [{ id: 'a', nombre: 'Material', monto: '0.07' }],
+    }
+    // 3 × 13 centavos ÷ 3 centavos = 13 unidades exactas.
+    expect(calcular(analisis).promocion?.unidadesParaIgualar).toBe(13)
+  })
+})
