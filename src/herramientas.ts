@@ -5,6 +5,7 @@ import {
   Dumbbell,
   FileSignature,
   Hand,
+  ListMinus,
   type LucideIcon,
   ReceiptText,
   Trophy,
@@ -102,6 +103,18 @@ export const herramientas: Herramienta[] = [
       Icono: Calculator,
     },
     () => import('../apps/rentabilidad/Rentabilidad'),
+  ),
+  registrar(
+    {
+      ruta: 'diagnostico',
+      nombre: 'Diagnóstico de pérdidas',
+      corto: 'Diagnóstico',
+      resumen:
+        'Calcula con tus propias cifras cuánta plata se le escapa al mes a tu negocio y dónde.',
+      categoria: 'negocio',
+      Icono: ListMinus,
+    },
+    () => import('../apps/diagnostico/Diagnostico'),
   ),
   registrar(
     {

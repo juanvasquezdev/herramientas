@@ -6,7 +6,11 @@ const formato = new Intl.NumberFormat('es-CO', {
 const formatoCorto = new Intl.NumberFormat('es-CO', { maximumFractionDigits: 0 })
 
 /** El signo va antes del peso: -$1.700,00 y no $-1.700,00. */
-function conSigno(valor: number, formato: Intl.NumberFormat): string {
+function conSigno(valor: number | bigint, formato: Intl.NumberFormat): string {
+  if (typeof valor === 'bigint') {
+    const negativo = valor < 0n
+    return `${negativo ? '-' : ''}$${formato.format(negativo ? -valor : valor)}`
+  }
   const texto = formato.format(Math.abs(valor))
   // Un valor que se redondea a cero (-0,001) no lleva signo.
   const esNegativo = valor < 0 && /[1-9]/.test(texto)
@@ -19,6 +23,6 @@ export function formatearDinero(valor: number): string {
 }
 
 /** 1190000.4 -> "$1.190.000". Para tableros donde los centavos estorban. */
-export function formatearDineroCorto(valor: number): string {
+export function formatearDineroCorto(valor: number | bigint): string {
   return conSigno(valor, formatoCorto)
 }
