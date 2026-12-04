@@ -42,10 +42,35 @@
   margin-top: 21px;
 }
 
+.indicadores {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.indicadores :global(.ui-indicador) {
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+}
+
+.indicadores :global(.ui-indicador-valor) {
+  font-size: clamp(1.25rem, 10cqi, 1.875rem);
+}
+
+.indicadores :global(.ui-indicador-principal .ui-indicador-valor) {
+  font-size: clamp(1.5rem, 10cqi, 2.5rem);
+}
+
+.reparto {
+  --serie-1: color-mix(in srgb, var(--texto) 38%, var(--superficie));
+  --serie-2: color-mix(in srgb, var(--texto) 57%, var(--superficie));
+  --serie-3: color-mix(in srgb, var(--texto) 76%, var(--superficie));
+  --serie-4: var(--texto);
+}
+
 @media (max-width: 640px) {
+  .indicadores,
   .supuestos,
   .modo {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .modo > :first-child {
