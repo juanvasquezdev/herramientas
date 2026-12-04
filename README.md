@@ -1,4 +1,4 @@
-# Herramientas
+# H&J Open
 
 Nueve herramientas gratuitas para negocios y deporte. Cada una resuelve una tarea concreta, corre en el navegador, no pide cuenta y guarda los datos en el equipo de quien la usa.
 
@@ -14,9 +14,9 @@ Todas viven en un solo sitio: una página de inicio y una ruta por herramienta.
 
 | Herramienta | Para qué sirve | Abrir | Código |
 |---|---|---|---|
-| **Cotizador** | Armar una cotización con ítems e impuesto y exportarla en PDF. | [/cotizador](https://juanvasquez-herramientas.vercel.app/cotizador) | [`apps/cotizador`](apps/cotizador) |
+| **Cotizador** | Armar una cotización con descuentos por ítem o sobre el total, calcular el impuesto y exportar en PDF. | [/cotizador](https://juanvasquez-herramientas.vercel.app/cotizador) | [`apps/cotizador`](apps/cotizador) |
 | **Propuesta de servicios** | Dejar por escrito alcance, entregables, valor y forma de pago, lista para firmar. | [/propuesta](https://juanvasquez-herramientas.vercel.app/propuesta) | [`apps/propuesta`](apps/propuesta) |
-| **Precio y rentabilidad** | Calcular el precio, el margen y el punto de equilibrio y sacar una hoja en PDF. | [/rentabilidad](https://juanvasquez-herramientas.vercel.app/rentabilidad) | [`apps/rentabilidad`](apps/rentabilidad) |
+| **Precio y rentabilidad** | Calcular el precio, el margen y el punto de equilibrio, simular promociones y sacar una hoja en PDF. | [/rentabilidad](https://juanvasquez-herramientas.vercel.app/rentabilidad) | [`apps/rentabilidad`](apps/rentabilidad) |
 | **Diagnóstico de pérdidas** | Estimar con tus cifras las pérdidas por fiado, caja, inventario y cuentas a mano. | `/diagnostico` en esta versión | [`apps/diagnostico`](apps/diagnostico) |
 | **Registro de marcas** | Llevar las marcas de un atleta por prueba y ver la progresión. | [/marcas](https://juanvasquez-herramientas.vercel.app/marcas) | [`apps/marcas`](apps/marcas) |
 | **Planificador de cargas** | Planear la semana de fuerza y compararla con la anterior. | [/cargas](https://juanvasquez-herramientas.vercel.app/cargas) | [`apps/cargas`](apps/cargas) |
@@ -26,7 +26,13 @@ Todas viven en un solo sitio: una página de inicio y una ruta por herramienta.
 
 Cada carpeta tiene su propio README con el problema que resuelve, una captura y las decisiones que se tomaron.
 
-**Tu marca** reúne el logo, el nombre, el NIT, el sitio y el contacto para imprimir documentos en Cotizador, Propuesta de servicios, Precio y rentabilidad y Diagnóstico de pérdidas. Se guarda en el navegador y se puede editar desde cualquiera de esas herramientas.
+## Tu marca
+
+**Tu marca** reúne el logo, el nombre, el NIT, el sitio y el contacto para los documentos. Se guarda en el navegador y se puede editar desde el Cotizador, Propuesta de servicios, Precio y rentabilidad y Diagnóstico de pérdidas.
+
+Usa **Descargar mi marca** para llevar esos datos a otro navegador. Allí, pulsa **Cargar una marca**, selecciona el archivo JSON, revisa el encabezado y confirma con **Reemplazar mi marca**. [Ver los pasos y límites del archivo.](apps/cotizador/README.md#tu-marca)
+
+Activa **Edición Temporada en mis documentos** si quieres imprimir el sello en el Cotizador, Propuesta de servicios y Precio y rentabilidad. La casilla empieza apagada.
 
 ## Correrlo
 
@@ -94,7 +100,7 @@ Dentro de cada herramienta el código se parte igual:
 - **Cada herramienta se carga cuando se abre.** El registro usa `lazy()`, así la página de inicio no baja el código de las demás. Las dos que usan visión por computador pesan varios megas y solo los paga quien las abre.
 - **Los datos de uso se quedan en el navegador.** Las herramientas que ofrecen la descarga de una copia de seguridad permiten conservar su trabajo en otro lugar si el navegador borra los datos.
 - **Lo guardado se valida al leerlo y tiene versión.** Si el dato está dañado, la herramienta arranca limpia en vez de romperse. Si es de una versión anterior, se migra.
-- **Las cuentas se prueban sin navegador.** Como la lógica no depende de React, las más de 250 pruebas corren en segundos.
+- **Las cuentas se prueban sin navegador.** La lógica de los cálculos corre aparte del formulario y tiene sus propias pruebas.
 - **El PDF sale de la impresión del navegador.** Una hoja de estilos de impresión muestra el documento y oculta el formulario. No hace falta ninguna librería de PDF.
 - **Los gráficos están hechos a mano en SVG.** Son tres tipos y una librería de gráficos pesaría más que todo el resto del sitio. Los de columnas y de línea se pueden leer con teclado y traen sus datos en una tabla.
 - **El video y la cámara no salen del equipo.** La detección corre en el navegador con MediaPipe. Lo único que se descarga es el modelo, desde los servidores de Google, la primera vez.
