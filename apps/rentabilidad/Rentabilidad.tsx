@@ -146,7 +146,7 @@ export default function Rentabilidad() {
 
       {/* aria-live: quien usa lector de pantalla oye el resultado cuando cambia un dato. */}
       <div aria-live="polite">
-        <Indicadores>
+        <Indicadores className={estilos.indicadores}>
           {analisis.modo === 'margen' ? (
             <Indicador
               principal
@@ -181,20 +181,14 @@ export default function Rentabilidad() {
           <Indicador
             etiqueta="Ganancia al mes"
             valor={formatearDinero(resultado.gananciaMensual)}
-            tono={
-              resultado.gananciaMensual < 0
-                ? 'mal'
-                : resultado.gananciaMensual > 0
-                  ? 'bien'
-                  : 'neutro'
-            }
+            tono={resultado.gananciaMensual < 0 ? 'mal' : 'neutro'}
             detalle={`Vendiendo ${analisis.unidades || 0} unidades.`}
           />
         </Indicadores>
       </div>
 
       {resultado.precio > 0 && resultado.gananciaPorUnidad >= 0 && (
-        <Tarjeta titulo="En qué se va cada venta">
+        <Tarjeta titulo="En qué se va cada venta" className={estilos.reparto}>
           <BarraDePartes
             titulo="Cómo se reparte el precio de una unidad"
             partes={partesDelPrecio(resultado)}
@@ -213,7 +207,7 @@ export default function Rentabilidad() {
   )
 }
 
-/** El color de cada parte es fijo: no cambia aunque una desaparezca o se vuelva la más grande. */
+/** La barra y la leyenda presentan las partes en el mismo orden. */
 function partesDelPrecio(resultado: Resultado): Parte[] {
   return [
     { nombre: 'Costos por unidad', valor: resultado.costoVariable, serie: 1 },
