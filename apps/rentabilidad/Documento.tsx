@@ -4,7 +4,7 @@ import { formatearFecha, hoyISO } from '../../shared/fecha'
 import { aPositivo, formatearNumero } from '../../shared/numero'
 import type { Perfil } from '../../shared/perfil'
 import type { Resultado } from './calculo'
-import type { Analisis, Costo } from './modelo'
+import { type Analisis, type Costo, describirUnidades } from './modelo'
 
 interface Props {
   perfil: Perfil
@@ -60,7 +60,7 @@ export function Documento({ perfil, analisis, resultado }: Props) {
           <dd>
             {resultado.equilibrioUnidades === null || resultado.margenImposible
               ? 'No se alcanza'
-              : `${formatearNumero(resultado.equilibrioUnidades, 0)} unidades`}
+              : describirUnidades(resultado.equilibrioUnidades)}
           </dd>
         </div>
       </dl>
