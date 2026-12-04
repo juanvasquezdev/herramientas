@@ -3,6 +3,17 @@ const LIMITE_LOGO = 200 * 1024
 const PREFIJO_PNG = 'data:image/png;base64,'
 const FIRMA_PNG = [137, 80, 78, 71, 13, 10, 26, 10]
 
+export async function prepararLogoDeArchivo(logo: string): Promise<string> {
+  if (logo.length > LIMITE_LOGO) throw new Error('El logo de la marca supera los 200 KB.')
+  const [, tipo, base64] =
+    /^data:(image\/(?:png|jpeg|webp));base64,([A-Za-z0-9+/]+={0,2})$/.exec(logo) ?? []
+  if (!tipo || !base64 || base64.length % 4 !== 0) {
+    throw new Error('El logo del archivo debe ser una imagen PNG, JPEG o WebP.')
+  }
+  const datos = Uint8Array.from(atob(base64), (caracter) => caracter.charCodeAt(0))
+  return prepararLogo(new File([datos], 'logo', { type: tipo }))
+}
+
 /** El canvas guarda siempre un PNG. Se comprueban su estructura y su tamaño al leerlo. */
 export function esLogoGuardado(logo: unknown): logo is string {
   if (typeof logo !== 'string' || logo.length > LIMITE_LOGO || !logo.startsWith(PREFIJO_PNG))

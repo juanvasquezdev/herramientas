@@ -1,19 +1,21 @@
 import { Building2 } from 'lucide-react'
 import { type ChangeEvent, useEffect, useRef, useState } from 'react'
+import { ArchivoMarca } from './ArchivoMarca'
 import { MembreteDeMarca } from './documento'
 import { prepararLogo } from './logo'
-import { esColorDocumento, type Perfil } from './perfil'
+import { esColorDocumento, LARGOS_PERFIL, type Perfil } from './perfil'
 import estilos from './tarjetaPerfil.module.css'
 import { Aviso, Boton, Campo, Tarjeta } from './ui'
 
 interface Props {
   perfil: Perfil
   cambiar: (cambios: Partial<Perfil>) => void
+  reemplazar: (perfil: Perfil) => boolean
   aviso: string
 }
 
 /** Los datos que aparecen en el encabezado de los documentos de la empresa. */
-export function TarjetaPerfil({ perfil, cambiar, aviso }: Props) {
+export function TarjetaPerfil({ perfil, cambiar, reemplazar, aviso }: Props) {
   const selector = useRef<HTMLInputElement>(null)
   const solicitud = useRef(0)
   const [errorLogo, setErrorLogo] = useState('')
@@ -50,6 +52,14 @@ export function TarjetaPerfil({ perfil, cambiar, aviso }: Props) {
     cambiar({ logo: undefined })
   }
 
+  function aplicarMarca(nueva: Perfil) {
+    if (!reemplazar(nueva)) return false
+    solicitud.current += 1
+    setErrorLogo('')
+    setColor(nueva.colorDocumento ?? '')
+    return true
+  }
+
   return (
     <Tarjeta titulo="Tu marca" icono={<Building2 size={15} aria-hidden />}>
       <Campo
@@ -58,6 +68,7 @@ export function TarjetaPerfil({ perfil, cambiar, aviso }: Props) {
         onChange={(e) => cambiar({ nombre: e.target.value })}
         placeholder="Nombre de tu empresa o el tuyo"
         autoComplete="organization"
+        maxLength={LARGOS_PERFIL.nombre}
       />
       <Campo
         etiqueta="Correo"
@@ -66,6 +77,7 @@ export function TarjetaPerfil({ perfil, cambiar, aviso }: Props) {
         onChange={(e) => cambiar({ correo: e.target.value })}
         placeholder="contacto@tuempresa.com"
         autoComplete="email"
+        maxLength={LARGOS_PERFIL.correo}
       />
       <Campo
         etiqueta="Teléfono"
@@ -74,12 +86,14 @@ export function TarjetaPerfil({ perfil, cambiar, aviso }: Props) {
         onChange={(e) => cambiar({ telefono: e.target.value })}
         placeholder="Opcional"
         autoComplete="tel"
+        maxLength={LARGOS_PERFIL.telefono}
       />
       <Campo
         etiqueta="NIT"
         value={perfil.nit ?? ''}
         onChange={(e) => cambiar({ nit: e.target.value })}
         placeholder="Opcional"
+        maxLength={LARGOS_PERFIL.nit}
       />
       <Campo
         etiqueta="Sitio web"
@@ -88,6 +102,7 @@ export function TarjetaPerfil({ perfil, cambiar, aviso }: Props) {
         placeholder="Opcional"
         autoComplete="url"
         inputMode="url"
+        maxLength={LARGOS_PERFIL.sitio}
       />
       <Campo
         etiqueta="Color del documento"
@@ -134,6 +149,7 @@ export function TarjetaPerfil({ perfil, cambiar, aviso }: Props) {
         <h3 className="ui-rotulo">Vista previa del encabezado</h3>
         <MembreteDeMarca perfil={perfil} tipo="Documento" renglones={[]} />
       </section>
+      <ArchivoMarca perfil={perfil} alReemplazar={aplicarMarca} />
     </Tarjeta>
   )
 }
