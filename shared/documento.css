@@ -41,6 +41,10 @@
   object-fit: contain;
 }
 
+.doc-temporada {
+  display: none;
+}
+
 .doc-credito {
   margin-top: 26px;
   font-size: 11px;
@@ -64,6 +68,25 @@
 
   .doc-encabezado-marca .doc-tipo {
     color: var(--doc-color, var(--texto));
+  }
+
+  .doc-encabezado-temporada {
+    --tinta-temporada: #8c6b2e;
+    border-bottom: 3px double var(--tinta-temporada);
+  }
+
+  .doc-temporada {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--tinta-temporada);
+  }
+
+  .doc-temporada svg {
+    flex: none;
   }
 }
 

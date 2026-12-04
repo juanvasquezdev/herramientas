@@ -23,6 +23,7 @@ export function Documento({ perfil, propuesta, total, valores }: Props) {
     <article className="doc doc-carta">
       <MembreteDeMarca
         perfil={perfil}
+        admiteTemporada
         tipo="PROPUESTA DE SERVICIOS"
         renglones={[
           propuesta.numero,

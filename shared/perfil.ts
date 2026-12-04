@@ -19,16 +19,20 @@ export interface Perfil extends Identidad {
   sitio?: string
   colorDocumento?: string
   mostrarCredito?: boolean
+  edicionTemporada: boolean
 }
 
-export const CLAVE_PERFIL = 'herramientas:perfil:v2'
+type PerfilCompatible = Omit<Perfil, 'edicionTemporada'> & { edicionTemporada?: boolean }
+
+export const CLAVE_PERFIL = 'herramientas:perfil:v3'
+const CLAVE_PERFIL_V2 = 'herramientas:perfil:v2'
 const CLAVE_PERFIL_ANTERIOR = 'herramientas:perfil:v1'
 
 export const LARGOS_PERFIL = { nombre: 120, correo: 254, telefono: 40, nit: 40, sitio: 254 }
 const LIMITE_ARCHIVO_MARCA = 1024 * 1024
 
 export function perfilVacio(): Perfil {
-  return { nombre: '', correo: '', telefono: '' }
+  return { nombre: '', correo: '', telefono: '', edicionTemporada: false }
 }
 
 function esIdentidad(dato: unknown): dato is Identidad {
@@ -49,7 +53,7 @@ export function esColorDocumento(color: unknown): color is string {
   return 1.05 / (luminancia + 0.05) >= 4.5
 }
 
-function sonCamposPerfil(dato: unknown): dato is Perfil {
+function sonCamposPerfil(dato: unknown): dato is PerfilCompatible {
   return (
     esObjeto(dato) &&
     esIdentidad(dato) &&
@@ -57,16 +61,21 @@ function sonCamposPerfil(dato: unknown): dato is Perfil {
     (dato.sitio === undefined || typeof dato.sitio === 'string') &&
     (dato.logo === undefined || typeof dato.logo === 'string') &&
     (dato.colorDocumento === undefined || typeof dato.colorDocumento === 'string') &&
-    (dato.mostrarCredito === undefined || typeof dato.mostrarCredito === 'boolean')
+    (dato.mostrarCredito === undefined || typeof dato.mostrarCredito === 'boolean') &&
+    (dato.edicionTemporada === undefined || typeof dato.edicionTemporada === 'boolean')
   )
 }
 
-export function esPerfil(dato: unknown): dato is Perfil {
+function esPerfilCompatible(dato: unknown): dato is PerfilCompatible {
   return (
     sonCamposPerfil(dato) &&
     (dato.logo === undefined || esLogoGuardado(dato.logo)) &&
     (dato.colorDocumento === undefined || esColorDocumento(dato.colorDocumento))
   )
+}
+
+export function esPerfil(dato: unknown): dato is Perfil {
+  return esPerfilCompatible(dato) && typeof dato.edicionTemporada === 'boolean'
 }
 
 type ResultadoArchivoMarca =
@@ -96,6 +105,7 @@ export async function leerArchivoMarca(
         nit: datos.nit?.trim().slice(0, LARGOS_PERFIL.nit),
         sitio: datos.sitio?.trim().slice(0, LARGOS_PERFIL.sitio),
         mostrarCredito: datos.mostrarCredito,
+        edicionTemporada: datos.edicionTemporada === true,
         colorDocumento,
         logo,
       },
@@ -121,18 +131,20 @@ export function perfilDelCotizadorViejo(dato: unknown): Perfil | null {
   const { nombre, contacto, telefono } = dato.empresa
   if (typeof nombre !== 'string' || typeof contacto !== 'string' || typeof telefono !== 'string')
     return null
-  return { nombre, correo: contacto, telefono }
+  return { nombre, correo: contacto, telefono, edicionTemporada: false }
 }
 
 /** El perfil con el que arranca alguien que todavía no tiene uno guardado. */
 export function perfilDeArranque(almacen: Almacen | null): Perfil {
   const actual = leer<Perfil | null>(almacen, CLAVE_PERFIL, null, esPerfil)
   if (actual) return actual
+  const v2 = leer<PerfilCompatible | null>(almacen, CLAVE_PERFIL_V2, null, esPerfilCompatible)
+  if (v2) return { ...v2, edicionTemporada: false }
 
   const anterior = leer<Identidad | null>(almacen, CLAVE_PERFIL_ANTERIOR, null, esIdentidad)
   if (anterior) {
     const { nombre, correo, telefono } = anterior
-    return { nombre, correo, telefono }
+    return { nombre, correo, telefono, edicionTemporada: false }
   }
 
   const viejo = leer<unknown>(almacen, 'herramientas:cotizador:v1', null)
