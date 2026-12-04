@@ -35,8 +35,9 @@ export function fraccionPositiva(valor: string | number) {
   }
 }
 
-/** Divide enteros y redondea una mitad hacia arriba. */
+/** Divide enteros y redondea una mitad alejándola de cero. */
 export function redondearDivision(numerador: bigint, denominador: bigint): bigint {
+  if (numerador < 0n) return -redondearDivision(-numerador, denominador)
   return (2n * numerador + denominador) / (2n * denominador)
 }
 

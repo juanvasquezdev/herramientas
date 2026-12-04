@@ -13,6 +13,7 @@ interface Props {
 }
 
 export function Documento({ perfil, analisis, resultado }: Props) {
+  const { promocion } = resultado
   return (
     <article className="doc doc-carta">
       <MembreteDeMarca
@@ -66,6 +67,32 @@ export function Documento({ perfil, analisis, resultado }: Props) {
       </dl>
       {resultado.fijosSinRepartir && (
         <p>Sin unidades al mes, los costos fijos quedan sin repartir.</p>
+      )}
+      {promocion && promocion.descuento > 0 && (
+        <>
+          <h2 className="doc-seccion">Promoción</h2>
+          <dl className="doc-totales">
+            <div>
+              <dt>Descuento</dt>
+              <dd>{formatearNumero(promocion.descuento, 12)} %</dd>
+            </div>
+            <div>
+              <dt>Precio en promoción</dt>
+              <dd>{formatearDinero(promocion.precio)}</dd>
+            </div>
+            <div>
+              <dt>Margen en promoción</dt>
+              <dd>{formatearNumero(promocion.margen, 1)} %</dd>
+            </div>
+            {promocion.unidadesParaIgualar !== null && (
+              <div>
+                <dt>Para ganar lo mismo</dt>
+                <dd>{describirUnidades(promocion.unidadesParaIgualar)} al mes</dd>
+              </div>
+            )}
+          </dl>
+          {promocion.contribucion <= 0 && <p>Con esta promoción pierdes plata en cada venta.</p>}
+        </>
       )}
       <CreditoDocumento perfil={perfil} />
     </article>

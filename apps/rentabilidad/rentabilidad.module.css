@@ -59,6 +59,33 @@
   font-size: clamp(1.5rem, 10cqi, 2.5rem);
 }
 
+.promocion summary {
+  min-height: 44px;
+  padding: 10px 0;
+  font-family: var(--f-titulo);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.descuentoPromocion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px 16px;
+  margin-top: 8px;
+}
+
+.atajos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 20px 14px;
+}
+
+.promocion :global(.ui-aviso) {
+  margin-top: 12px;
+}
+
 .reparto {
   --serie-1: color-mix(in srgb, var(--texto) 38%, var(--superficie));
   --serie-2: color-mix(in srgb, var(--texto) 57%, var(--superficie));
@@ -79,5 +106,9 @@
 
   .costo {
     grid-template-columns: minmax(0, 1fr) 96px 44px;
+  }
+
+  .atajos {
+    margin-top: 0;
   }
 }
