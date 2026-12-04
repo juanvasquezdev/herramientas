@@ -53,6 +53,32 @@
   color: var(--texto-suave);
 }
 
+@media print {
+  .documento :global(.doc-encabezado) {
+    margin-bottom: 20px;
+  }
+
+  .documento :global(.doc-bloque) {
+    margin-bottom: 14px;
+  }
+
+  .documento :global(.doc-seccion) {
+    margin-top: 18px;
+  }
+
+  .documento :global(.doc-tabla) td {
+    padding-block: 6px;
+  }
+
+  .documento :global(.doc-firmas) {
+    margin-top: 32px;
+  }
+
+  .documento :global(.doc-credito) {
+    margin-top: 16px;
+  }
+}
+
 @media (max-width: 640px) {
   .entregable {
     grid-template-columns: minmax(0, 1fr) 96px 44px;
