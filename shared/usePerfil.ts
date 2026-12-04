@@ -22,5 +22,13 @@ export function usePerfil() {
     setAviso(resultado.aviso)
   }
 
-  return { perfil, cambiar, aviso }
+  function reemplazar(nuevo: Perfil): boolean {
+    if (!guardar(almacenDelNavegador(), CLAVE_PERFIL, nuevo)) return false
+    actual.current = nuevo
+    setPerfil(nuevo)
+    setAviso('')
+    return true
+  }
+
+  return { perfil, cambiar, reemplazar, aviso }
 }

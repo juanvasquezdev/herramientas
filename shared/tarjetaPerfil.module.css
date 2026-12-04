@@ -56,6 +56,30 @@
   font-size: 0.875rem;
 }
 
+.dialogo {
+  width: min(520px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  padding: 20px;
+  border: 1px solid var(--borde-fuerte);
+  border-radius: var(--radio);
+  background: var(--superficie);
+  color: var(--texto);
+}
+
+.dialogo::backdrop {
+  background: color-mix(in srgb, var(--escenario) 55%, transparent);
+}
+
+.dialogo :global(.ui-tarjeta-titulo),
+.dialogo .vista {
+  margin-bottom: 12px;
+}
+
+.dialogo .logoAcciones {
+  justify-content: flex-end;
+  margin-bottom: 0;
+}
+
 @media (max-width: 640px) {
   .vista :global(.doc-encabezado) {
     flex-direction: column;

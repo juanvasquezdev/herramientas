@@ -1,5 +1,6 @@
 import { type Almacen, guardar, leer } from './almacen'
-import { esLogoGuardado } from './logo'
+import { leerRespaldo } from './archivoDeRespaldo'
+import { esLogoGuardado, prepararLogoDeArchivo } from './logo'
 import { esObjeto, tieneTextos } from './validar'
 
 /**
@@ -23,6 +24,9 @@ export interface Perfil extends Identidad {
 export const CLAVE_PERFIL = 'herramientas:perfil:v2'
 const CLAVE_PERFIL_ANTERIOR = 'herramientas:perfil:v1'
 
+export const LARGOS_PERFIL = { nombre: 120, correo: 254, telefono: 40, nit: 40, sitio: 254 }
+const LIMITE_ARCHIVO_MARCA = 1024 * 1024
+
 export function perfilVacio(): Perfil {
   return { nombre: '', correo: '', telefono: '' }
 }
@@ -45,16 +49,67 @@ export function esColorDocumento(color: unknown): color is string {
   return 1.05 / (luminancia + 0.05) >= 4.5
 }
 
-export function esPerfil(dato: unknown): dato is Perfil {
+function sonCamposPerfil(dato: unknown): dato is Perfil {
   return (
     esObjeto(dato) &&
     esIdentidad(dato) &&
     (dato.nit === undefined || typeof dato.nit === 'string') &&
     (dato.sitio === undefined || typeof dato.sitio === 'string') &&
-    (dato.logo === undefined || esLogoGuardado(dato.logo)) &&
-    (dato.colorDocumento === undefined || esColorDocumento(dato.colorDocumento)) &&
+    (dato.logo === undefined || typeof dato.logo === 'string') &&
+    (dato.colorDocumento === undefined || typeof dato.colorDocumento === 'string') &&
     (dato.mostrarCredito === undefined || typeof dato.mostrarCredito === 'boolean')
   )
+}
+
+export function esPerfil(dato: unknown): dato is Perfil {
+  return (
+    sonCamposPerfil(dato) &&
+    (dato.logo === undefined || esLogoGuardado(dato.logo)) &&
+    (dato.colorDocumento === undefined || esColorDocumento(dato.colorDocumento))
+  )
+}
+
+type ResultadoArchivoMarca =
+  | { ok: true; perfil: Perfil; aviso: string }
+  | { ok: false; motivo: string }
+
+export async function leerArchivoMarca(
+  archivo: Pick<File, 'size' | 'text'>,
+): Promise<ResultadoArchivoMarca> {
+  if (archivo.size > LIMITE_ARCHIVO_MARCA) {
+    return { ok: false, motivo: 'El archivo de marca supera el límite de 1 MB.' }
+  }
+  const texto = await archivo.text().catch(() => null)
+  if (texto === null) return { ok: false, motivo: 'No pudimos leer el archivo de marca.' }
+  const respaldo = leerRespaldo(texto, 'perfil', sonCamposPerfil)
+  if (!respaldo.ok) return respaldo
+  const datos = respaldo.datos
+  try {
+    const logo = datos.logo === undefined ? undefined : await prepararLogoDeArchivo(datos.logo)
+    const colorDocumento = esColorDocumento(datos.colorDocumento) ? datos.colorDocumento : undefined
+    return {
+      ok: true,
+      perfil: {
+        nombre: datos.nombre.trim().slice(0, LARGOS_PERFIL.nombre),
+        correo: datos.correo.trim().slice(0, LARGOS_PERFIL.correo),
+        telefono: datos.telefono.trim().slice(0, LARGOS_PERFIL.telefono),
+        nit: datos.nit?.trim().slice(0, LARGOS_PERFIL.nit),
+        sitio: datos.sitio?.trim().slice(0, LARGOS_PERFIL.sitio),
+        mostrarCredito: datos.mostrarCredito,
+        colorDocumento,
+        logo,
+      },
+      aviso:
+        datos.colorDocumento && !colorDocumento
+          ? 'El color de la marca no tiene suficiente contraste. Usaremos negro en el documento.'
+          : '',
+    }
+  } catch (error) {
+    return {
+      ok: false,
+      motivo: error instanceof Error ? error.message : 'No pudimos abrir el archivo de marca.',
+    }
+  }
 }
 
 /**
