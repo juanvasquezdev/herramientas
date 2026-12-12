@@ -14,6 +14,7 @@ test('el archivo lleva la marca a otro navegador y el SVG se rechaza', async ({
   await page.getByLabel('Logo', { exact: true }).setInputFiles('e2e/marca.png')
   const vista = 'Vista previa del encabezado'
   await expect(page.getByRole('region', { name: vista }).getByRole('img')).toBeVisible()
+  await page.getByRole('radio', { name: 'Navidad', exact: true }).check()
   const [archivo] = await Promise.all([page.waitForEvent('download'), descargar.click()])
   expect(archivo.suggestedFilename()).toBe('marca-orbita-nebula.json')
 
@@ -46,6 +47,7 @@ test('el archivo lleva la marca a otro navegador y el SVG se rechaza', async ({
     await expect(previa).toContainText(nombre)
     await expect(previa).toContainText('00.613-P')
     await expect(previa.getByRole('img')).toBeVisible()
+    await expect(nueva.getByRole('radio', { name: 'Navidad', exact: true })).toBeChecked()
 
     const logo = `data:image/svg+xml;base64,${btoa('<svg><script>void 0</script></svg>')}`
     await nueva.getByLabel('Archivo de marca').evaluate(

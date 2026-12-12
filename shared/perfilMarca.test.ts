@@ -19,7 +19,7 @@ function almacenCon(datos: Record<string, unknown>): Almacen {
   }
 }
 
-describe('perfil v3', () => {
+describe('perfil v4', () => {
   it('lee el perfil de marca guardado y lo antepone al anterior', () => {
     const marca = {
       ...empresa,
@@ -30,10 +30,10 @@ describe('perfil v3', () => {
       mostrarCredito: false,
     }
     const almacen = almacenCon({
-      'herramientas:perfil:v3': marca,
+      'herramientas:perfil:v4': marca,
       'herramientas:perfil:v1': perfilVacio(),
     })
-    expect(CLAVE_PERFIL).toBe('herramientas:perfil:v3')
+    expect(CLAVE_PERFIL).toBe('herramientas:perfil:v4')
     expect(esPerfil(marca)).toBe(true)
     expect(perfilDeArranque(almacen)).toEqual(marca)
   })
@@ -86,30 +86,68 @@ describe('perfil v3', () => {
   })
 })
 
-describe('sello de temporada', () => {
-  it('empieza apagado y solo guarda un valor booleano', () => {
-    expect(perfilVacio()).toHaveProperty('edicionTemporada', false)
-    expect(esPerfil({ ...empresa, edicionTemporada: 'sí' })).toBe(false)
+describe('paquetes de personalización', () => {
+  const identidad = { nombre: empresa.nombre, correo: empresa.correo, telefono: empresa.telefono }
+
+  it('empieza en Esencial y rechaza paquetes desconocidos', () => {
+    expect(perfilVacio()).toHaveProperty('paquete', 'esencial')
+    expect(esPerfil({ ...empresa, paquete: 'otro' })).toBe(false)
   })
 
-  it('migra el perfil v2 con sus datos, su logo, y el sello apagado', () => {
-    const { edicionTemporada: _sello, ...identidad } = empresa
+  it.each([
+    [true, 'temporada'],
+    [false, 'esencial'],
+    [undefined, 'esencial'],
+  ])('migra el sello v3 (%s) a %s conservando la marca', (edicionTemporada, paquete) => {
+    const marca = { ...identidad, logo: png, colorDocumento: '#235', mostrarCredito: false }
+    const almacen = almacenCon({ 'herramientas:perfil:v3': { ...marca, edicionTemporada } })
+    expect(perfilDeArranque(almacen)).toEqual({ ...marca, paquete })
+  })
+
+  it('migra el perfil v2 con sus datos y su logo al paquete Esencial', () => {
     const anterior = { ...identidad, logo: png, colorDocumento: '#235', mostrarCredito: false }
     const almacen = almacenCon({ 'herramientas:perfil:v2': anterior })
-    expect(CLAVE_PERFIL).toBe('herramientas:perfil:v3')
-    expect(perfilDeArranque(almacen)).toEqual({ ...anterior, edicionTemporada: false })
+    expect(perfilDeArranque(almacen)).toEqual({ ...anterior, paquete: 'esencial' })
   })
 
-  it('conserva la preferencia del sello cuando se carga un archivo nuevo', async () => {
-    const datos = { ...empresa, edicionTemporada: true }
+  it('migra el perfil v1 al paquete Esencial', () => {
+    expect(perfilDeArranque(almacenCon({ 'herramientas:perfil:v1': identidad }))).toEqual({
+      ...identidad,
+      paquete: 'esencial',
+    })
+  })
+
+  it('conserva Navidad cuando se carga un archivo nuevo', async () => {
+    const datos = { ...identidad, paquete: 'navidad' }
     const archivo = new File([crearRespaldo('perfil', datos)], 'marca-ejemplo.json')
     expect(await leerArchivoMarca(archivo)).toMatchObject({ ok: true, perfil: datos })
   })
 
-  it('carga un archivo anterior al sello con la casilla apagada', async () => {
-    const { edicionTemporada: _sello, ...identidad } = empresa
+  it('carga un archivo viejo con el sello activado como Temporada', async () => {
+    const datos = { ...identidad, edicionTemporada: true }
+    const archivo = new File([crearRespaldo('perfil', datos)], 'marca-temporada.json')
+    expect(await leerArchivoMarca(archivo)).toMatchObject({
+      ok: true,
+      perfil: { ...identidad, paquete: 'temporada' },
+      aviso: '',
+    })
+  })
+
+  it('carga un archivo anterior al sello como Esencial', async () => {
     const archivo = new File([crearRespaldo('perfil', identidad)], 'marca-anterior.json')
     expect(await leerArchivoMarca(archivo)).toMatchObject({ ok: true, perfil: empresa })
+  })
+
+  it('carga un paquete desconocido como Esencial y conserva el aviso de contraste', async () => {
+    const datos = { ...identidad, paquete: 'otro', colorDocumento: '#fff' }
+    const archivo = new File([crearRespaldo('perfil', datos)], 'marca-futura.json')
+    const resultado = await leerArchivoMarca(archivo)
+    expect(resultado).toMatchObject({
+      ok: true,
+      perfil: { ...identidad, paquete: 'esencial' },
+      aviso: expect.stringContaining('Esencial'),
+    })
+    expect(resultado).toHaveProperty('aviso', expect.stringContaining('contraste'))
   })
 })
 

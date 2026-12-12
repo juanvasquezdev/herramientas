@@ -2,7 +2,6 @@ import type { Page } from '@playwright/test'
 import { CLAVE_GUARDADO as CLAVE_COTIZADOR, cotizacionInicial } from '../apps/cotizador/cotizacion'
 import { CLAVE_GUARDADO as CLAVE_PROPUESTA, propuestaInicial } from '../apps/propuesta/modelo'
 import { analisisInicial, CLAVE_GUARDADO as CLAVE_RENTABILIDAD } from '../apps/rentabilidad/modelo'
-import { CLAVE_PERFIL, perfilVacio } from '../shared/perfil'
 import { desbordeHorizontal, expect, test } from './apoyo'
 
 const rutas = ['/cotizador', '/rentabilidad', '/propuesta', '/diagnostico']
@@ -57,11 +56,11 @@ async function guardarEjemplos(page: Page, filas: number) {
         },
       ],
       [
-        CLAVE_PERFIL,
+        'herramientas:perfil:v3',
         {
-          ...perfilVacio(),
           nombre: 'Taller Órbita Nébula',
           correo: 'contacto@orbita.example',
+          telefono: '',
           sitio: 'orbita.example',
           nit: '00.613-P',
           colorDocumento: '#243A55',
