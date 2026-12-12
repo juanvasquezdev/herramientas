@@ -81,7 +81,13 @@ test('Navidad decora solo las tres hojas compatibles y conserva la marca', async
   for (const ruta of rutas) {
     await page.goto(ruta)
     const hoja = page.locator('.solo-impresion .doc')
-    await expect(page.getByText('Edición Navidad', { exact: true })).toBeHidden()
+    const sello = page.getByText('Edición Navidad', { exact: true })
+    await expect(sello.filter({ visible: true })).toHaveCount(1)
+    await expect(
+      page
+        .getByRole('region', { name: 'Vista previa del encabezado' })
+        .getByText('Edición Navidad'),
+    ).toBeVisible()
     await expect(hoja).toBeHidden()
     await page.emulateMedia({ media: 'print' })
     await expect(hoja.getByText('Edición Navidad', { exact: true })).toBeVisible()

@@ -157,7 +157,7 @@ for (const ancho of [390, 1360, 1440]) {
               .screenshot({ path: prueba.outputPath('cotizador-descuentos.png') })
             await page.getByLabel('Logo', { exact: true }).setInputFiles('e2e/marca.png')
             await expect(
-              page.getByRole('region', { name: 'Vista previa del encabezado' }).getByRole('img'),
+              page.getByRole('region', { name: 'Vista previa del encabezado' }).locator('img'),
             ).toBeVisible()
             await page
               .locator('section')
@@ -186,7 +186,7 @@ test('las tres hojas de temporada salen en carta y el cotizador admite veinte fi
     if (ruta === '/cotizador') {
       await page.getByLabel('Logo', { exact: true }).setInputFiles('e2e/marca.png')
       await expect(
-        page.getByRole('region', { name: 'Vista previa del encabezado' }).getByRole('img'),
+        page.getByRole('region', { name: 'Vista previa del encabezado' }).locator('img'),
       ).toBeVisible()
     }
     await page.emulateMedia({ media: 'print' })
