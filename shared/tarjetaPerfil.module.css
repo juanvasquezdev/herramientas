@@ -60,6 +60,46 @@
   color: var(--texto-suave);
 }
 
+.vistaPaquete {
+  margin-top: 16px;
+}
+
+.vistaPaquete h3 {
+  margin: 0 0 8px;
+}
+
+.papelPrevia {
+  --texto: var(--escenario);
+  max-width: 460px;
+  padding: 12px;
+  border: 1px solid var(--borde-fuerte);
+  border-radius: var(--radio-chico);
+  background: #fff;
+}
+
+.papelPrevia :global(.doc-encabezado) {
+  --doc-espacio-encabezado: 14px;
+  gap: 12px;
+  margin: 0;
+}
+
+.papelPrevia :global(.doc-logo) {
+  max-width: min(100%, 86px);
+  max-height: 42px;
+}
+
+.papelPrevia :global(.doc-marca) {
+  font-size: 1.125rem;
+}
+
+.papelPrevia :global(.doc-tipo) {
+  font-size: 0.875rem;
+}
+
+.papelPrevia :global(.doc-suave) {
+  font-size: 0.75rem;
+}
+
 .vista {
   padding: 12px;
   border: 1px solid var(--borde);
