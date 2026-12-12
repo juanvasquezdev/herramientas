@@ -13,18 +13,25 @@ interface Identidad {
   telefono: string
 }
 
-export interface Perfil extends Identidad {
+interface CamposPerfil extends Identidad {
   logo?: string
   nit?: string
   sitio?: string
   colorDocumento?: string
   mostrarCredito?: boolean
-  edicionTemporada: boolean
 }
 
-type PerfilCompatible = Omit<Perfil, 'edicionTemporada'> & { edicionTemporada?: boolean }
+export const PAQUETES_MARCA = ['esencial', 'temporada', 'navidad'] as const
+export type PaqueteMarca = (typeof PAQUETES_MARCA)[number]
 
-export const CLAVE_PERFIL = 'herramientas:perfil:v3'
+export interface Perfil extends CamposPerfil {
+  paquete: PaqueteMarca
+}
+
+type PerfilCompatible = CamposPerfil & { edicionTemporada?: boolean; paquete?: unknown }
+
+export const CLAVE_PERFIL = 'herramientas:perfil:v4'
+const CLAVE_PERFIL_V3 = 'herramientas:perfil:v3'
 const CLAVE_PERFIL_V2 = 'herramientas:perfil:v2'
 const CLAVE_PERFIL_ANTERIOR = 'herramientas:perfil:v1'
 
@@ -32,7 +39,7 @@ export const LARGOS_PERFIL = { nombre: 120, correo: 254, telefono: 40, nit: 40, 
 const LIMITE_ARCHIVO_MARCA = 1024 * 1024
 
 export function perfilVacio(): Perfil {
-  return { nombre: '', correo: '', telefono: '', edicionTemporada: false }
+  return { nombre: '', correo: '', telefono: '', paquete: 'esencial' }
 }
 
 function esIdentidad(dato: unknown): dato is Identidad {
@@ -53,7 +60,13 @@ export function esColorDocumento(color: unknown): color is string {
   return 1.05 / (luminancia + 0.05) >= 4.5
 }
 
-function sonCamposPerfil(dato: unknown): dato is PerfilCompatible {
+function esPaqueteMarca(valor: unknown): valor is PaqueteMarca {
+  return PAQUETES_MARCA.some((paquete) => paquete === valor)
+}
+
+function sonCamposPerfil(
+  dato: unknown,
+): dato is CamposPerfil & { paquete?: unknown; edicionTemporada?: unknown } {
   return (
     esObjeto(dato) &&
     esIdentidad(dato) &&
@@ -61,21 +74,30 @@ function sonCamposPerfil(dato: unknown): dato is PerfilCompatible {
     (dato.sitio === undefined || typeof dato.sitio === 'string') &&
     (dato.logo === undefined || typeof dato.logo === 'string') &&
     (dato.colorDocumento === undefined || typeof dato.colorDocumento === 'string') &&
-    (dato.mostrarCredito === undefined || typeof dato.mostrarCredito === 'boolean') &&
+    (dato.mostrarCredito === undefined || typeof dato.mostrarCredito === 'boolean')
+  )
+}
+
+function sonCamposCompatibles(dato: unknown): dato is PerfilCompatible {
+  return (
+    sonCamposPerfil(dato) &&
     (dato.edicionTemporada === undefined || typeof dato.edicionTemporada === 'boolean')
   )
 }
 
-function esPerfilCompatible(dato: unknown): dato is PerfilCompatible {
+function tieneAspectoValido(dato: CamposPerfil): boolean {
   return (
-    sonCamposPerfil(dato) &&
     (dato.logo === undefined || esLogoGuardado(dato.logo)) &&
     (dato.colorDocumento === undefined || esColorDocumento(dato.colorDocumento))
   )
 }
 
+function esPerfilCompatible(dato: unknown): dato is PerfilCompatible {
+  return sonCamposCompatibles(dato) && tieneAspectoValido(dato)
+}
+
 export function esPerfil(dato: unknown): dato is Perfil {
-  return esPerfilCompatible(dato) && typeof dato.edicionTemporada === 'boolean'
+  return sonCamposPerfil(dato) && esPaqueteMarca(dato.paquete) && tieneAspectoValido(dato)
 }
 
 type ResultadoArchivoMarca =
@@ -90,12 +112,26 @@ export async function leerArchivoMarca(
   }
   const texto = await archivo.text().catch(() => null)
   if (texto === null) return { ok: false, motivo: 'No pudimos leer el archivo de marca.' }
-  const respaldo = leerRespaldo(texto, 'perfil', sonCamposPerfil)
+  const respaldo = leerRespaldo(texto, 'perfil', sonCamposCompatibles)
   if (!respaldo.ok) return respaldo
   const datos = respaldo.datos
   try {
     const logo = datos.logo === undefined ? undefined : await prepararLogoDeArchivo(datos.logo)
     const colorDocumento = esColorDocumento(datos.colorDocumento) ? datos.colorDocumento : undefined
+    const avisos = []
+    let paquete: PaqueteMarca = 'esencial'
+    if (esPaqueteMarca(datos.paquete)) {
+      paquete = datos.paquete
+    } else if (datos.paquete !== undefined) {
+      avisos.push('No reconocimos el paquete del archivo. Usaremos el paquete Esencial.')
+    } else if (datos.edicionTemporada === true) {
+      paquete = 'temporada'
+    }
+    if (datos.colorDocumento && !colorDocumento) {
+      avisos.push(
+        'El color de la marca no tiene suficiente contraste. Usaremos negro en el documento.',
+      )
+    }
     return {
       ok: true,
       perfil: {
@@ -105,14 +141,11 @@ export async function leerArchivoMarca(
         nit: datos.nit?.trim().slice(0, LARGOS_PERFIL.nit),
         sitio: datos.sitio?.trim().slice(0, LARGOS_PERFIL.sitio),
         mostrarCredito: datos.mostrarCredito,
-        edicionTemporada: datos.edicionTemporada === true,
+        paquete,
         colorDocumento,
         logo,
       },
-      aviso:
-        datos.colorDocumento && !colorDocumento
-          ? 'El color de la marca no tiene suficiente contraste. Usaremos negro en el documento.'
-          : '',
+      aviso: avisos.join(' '),
     }
   } catch (error) {
     return {
@@ -131,20 +164,28 @@ export function perfilDelCotizadorViejo(dato: unknown): Perfil | null {
   const { nombre, contacto, telefono } = dato.empresa
   if (typeof nombre !== 'string' || typeof contacto !== 'string' || typeof telefono !== 'string')
     return null
-  return { nombre, correo: contacto, telefono, edicionTemporada: false }
+  return { nombre, correo: contacto, telefono, paquete: 'esencial' }
 }
 
 /** El perfil con el que arranca alguien que todavía no tiene uno guardado. */
 export function perfilDeArranque(almacen: Almacen | null): Perfil {
   const actual = leer<Perfil | null>(almacen, CLAVE_PERFIL, null, esPerfil)
   if (actual) return actual
+  const v3 = leer<PerfilCompatible | null>(almacen, CLAVE_PERFIL_V3, null, esPerfilCompatible)
+  if (v3) {
+    const { edicionTemporada, ...marca } = v3
+    return { ...marca, paquete: edicionTemporada === true ? 'temporada' : 'esencial' }
+  }
   const v2 = leer<PerfilCompatible | null>(almacen, CLAVE_PERFIL_V2, null, esPerfilCompatible)
-  if (v2) return { ...v2, edicionTemporada: false }
+  if (v2) {
+    const { edicionTemporada: _anterior, ...marca } = v2
+    return { ...marca, paquete: 'esencial' }
+  }
 
   const anterior = leer<Identidad | null>(almacen, CLAVE_PERFIL_ANTERIOR, null, esIdentidad)
   if (anterior) {
     const { nombre, correo, telefono } = anterior
-    return { nombre, correo, telefono, edicionTemporada: false }
+    return { nombre, correo, telefono, paquete: 'esencial' }
   }
 
   const viejo = leer<unknown>(almacen, 'herramientas:cotizador:v1', null)

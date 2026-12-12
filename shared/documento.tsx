@@ -17,7 +17,7 @@ interface Props {
 
 /** El encabezado que comparten todos los documentos que se imprimen. */
 export function Membrete({ marca, detalle, tipo, renglones, perfil, admiteTemporada }: Props) {
-  const temporada = admiteTemporada && perfil?.edicionTemporada
+  const temporada = admiteTemporada && perfil?.paquete === 'temporada'
   const color: CSSProperties & { '--doc-color'?: string } = {
     '--doc-color': perfil?.colorDocumento,
   }

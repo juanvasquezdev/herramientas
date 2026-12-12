@@ -15,12 +15,49 @@
   cursor: pointer;
 }
 
-.casilla input {
+.casilla input,
+.paquete input {
   flex: none;
   width: 18px;
   height: 18px;
   margin: 0;
   accent-color: var(--texto);
+}
+
+.paquetes {
+  display: grid;
+  gap: 6px;
+  min-inline-size: 0;
+  margin: 12px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.paquete {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--borde-fuerte);
+  border-radius: var(--radio-chico);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.paquete:has(input:checked) {
+  border-color: var(--texto);
+  background: var(--superficie-suave);
+}
+
+.paquete:has(input:focus-visible) {
+  outline: 2px solid var(--foco);
+  outline-offset: 2px;
+}
+
+.descripcionPaquete {
+  display: block;
+  color: var(--texto-suave);
 }
 
 .vista {
