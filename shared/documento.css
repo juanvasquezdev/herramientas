@@ -20,7 +20,7 @@
   justify-content: space-between;
   gap: 24px;
   margin-bottom: 28px;
-  padding-bottom: 20px;
+  padding-bottom: var(--doc-espacio-encabezado, 20px);
   border-bottom: 2px solid #1a1a1a;
 }
 
@@ -46,10 +46,34 @@
 }
 
 .doc-credito {
+  position: relative;
   margin-top: 26px;
   font-size: 11px;
   color: var(--texto-suave);
   break-inside: avoid;
+}
+
+.doc-pie-sin-credito {
+  position: relative;
+}
+
+.doc-navidad-pie {
+  position: absolute;
+  inset: -8px 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.doc-pie-sin-credito .doc-navidad-pie {
+  inset-block-start: 3px;
+}
+
+.doc-navidad-pie::before,
+.doc-navidad-pie::after {
+  flex: 1;
+  border-top: 1px solid #777;
+  content: '';
 }
 
 @page carta {
@@ -88,6 +112,54 @@
   .doc-temporada svg {
     flex: none;
   }
+}
+
+.doc-encabezado-navidad {
+  position: relative;
+  padding-top: 10px;
+  padding-bottom: calc(var(--doc-espacio-encabezado, 20px) - 10px);
+  border-bottom-color: var(--doc-navidad-rojo);
+}
+
+.doc-encabezado-navidad::after {
+  position: absolute;
+  inset: auto 0 1px;
+  border-bottom: 1px solid var(--doc-navidad-pino);
+  content: '';
+}
+
+.doc-navidad-adornos {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  height: 10px;
+  color: var(--doc-navidad-champan);
+}
+
+.doc-navidad-ramas {
+  stroke: var(--doc-navidad-pino);
+}
+
+.doc-navidad-esfera {
+  fill: var(--doc-navidad-rojo);
+}
+
+:where(.doc-encabezado-navidad) .doc-tipo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-end;
+  column-gap: 8px;
+}
+
+.doc-navidad-edicion {
+  color: var(--doc-navidad-pino);
+  font-family: var(--f-texto);
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 /* El nombre de quien emite el documento. */

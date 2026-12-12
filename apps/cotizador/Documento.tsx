@@ -101,7 +101,7 @@ export function Documento({ perfil, cotizacion, totales }: Props) {
           <strong>Notas:</strong> {cotizacion.notas}
         </p>
       )}
-      <CreditoDocumento perfil={perfil} />
+      <CreditoDocumento perfil={perfil} admiteTemporada />
     </article>
   )
 }

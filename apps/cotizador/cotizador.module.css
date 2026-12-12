@@ -52,8 +52,8 @@
 @media print {
   /* Conserva el tamaño de letra con muchos ítems y aprovecha el espacio entre filas. */
   .compacta :global(.doc-encabezado) {
+    --doc-espacio-encabezado: 12px;
     margin-bottom: 16px;
-    padding-bottom: 12px;
   }
 
   .compacta :global(.doc-logo) {

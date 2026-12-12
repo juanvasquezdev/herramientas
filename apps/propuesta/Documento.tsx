@@ -115,7 +115,7 @@ export function Documento({ perfil, propuesta, total, valores }: Props) {
           <p className="doc-suave">Acepto la propuesta. Firma y fecha</p>
         </div>
       </div>
-      <CreditoDocumento perfil={perfil} />
+      <CreditoDocumento perfil={perfil} admiteTemporada />
     </article>
   )
 }
