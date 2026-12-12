@@ -35,7 +35,7 @@ Por ejemplo, con un precio de $25.000, costo variable de $15.000, costos fijos d
 
 La hoja usa la marca que guardaste en [Cotizador](../cotizador), [Propuesta de servicios](../propuesta) o [Diagnóstico de pérdidas](../diagnostico). Desde **Tu marca** también puedes subir o quitar el logo, cambiar el nombre, el NIT, el sitio y el contacto, y elegir si aparece «Hecho con H&J Open».
 
-Puedes [descargar o cargar tu marca y activar el sello de Edición Temporada](../cotizador/README.md#tu-marca). Antes de guardar el PDF, abre la vista de impresión del navegador y revisa el encabezado.
+Desde **Tu marca** puedes descargar o cargar tu archivo y elegir el paquete **Esencial**, **Temporada** o **Navidad**. Revisa el encabezado en la vista de impresión antes de guardar el PDF. [Ver los pasos en Tu marca.](../cotizador/README.md#tu-marca)
 
 ## Cómo está hecho
 
