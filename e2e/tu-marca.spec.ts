@@ -12,7 +12,7 @@ test('la marca del cotizador aparece en las hojas y se puede quitar', async ({ p
   await campoDe(page, 'Tu marca', 'Sitio web').fill('zafranova.example')
   await page.getByLabel('Logo', { exact: true }).setInputFiles(archivoLogo)
   const vistaPrevia = page.getByRole('region', { name: 'Vista previa del encabezado' })
-  const logo = vistaPrevia.getByRole('img', { name: 'Logo' })
+  const logo = vistaPrevia.locator('img')
   await expect(logo).toBeVisible()
   await expect
     .poll(() =>
@@ -53,9 +53,9 @@ test('la marca del cotizador aparece en las hojas y se puede quitar', async ({ p
   await expect(hoja).toContainText('00.482-Q')
   await page.emulateMedia({ media: 'screen' })
   await page.getByRole('button', { name: 'Quitar logo' }).click()
-  await expect(vistaPrevia.getByRole('img')).toHaveCount(0)
+  await expect(logo).toHaveCount(0)
   await page.reload()
-  await expect(vistaPrevia.getByRole('img')).toHaveCount(0)
+  await expect(logo).toHaveCount(0)
   await expect(campoDe(page, 'Tu marca', 'Nombre')).toHaveValue(nombre)
 })
 

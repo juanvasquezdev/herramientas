@@ -15,14 +15,14 @@ test('el sello es opcional y aparece solo al imprimir los tres documentos de tem
   await campoDe(page, 'Tu marca', 'Color del documento').fill('#243A55')
   await page.getByLabel('Logo', { exact: true }).setInputFiles('e2e/marca.png')
   await expect(
-    page.getByRole('region', { name: 'Vista previa del encabezado' }).getByRole('img'),
+    page.getByRole('region', { name: 'Vista previa del encabezado' }).locator('img'),
   ).toBeVisible()
   await temporada.check()
 
   for (const ruta of herramientas) {
     await page.goto(ruta)
     await expect(temporada).toBeChecked()
-    const sello = page.getByText('Edición Temporada', { exact: true })
+    const sello = page.locator('.solo-impresion').getByText('Edición Temporada', { exact: true })
     await expect(sello).toBeHidden()
     await page.emulateMedia({ media: 'print' })
     await expect(sello).toBeVisible()
@@ -38,8 +38,9 @@ test('el sello es opcional y aparece solo al imprimir los tres documentos de tem
   await page.goto('/diagnostico')
   await expect(temporada).toBeChecked()
   await page.emulateMedia({ media: 'print' })
-  await expect(page.getByRole('article')).toBeVisible()
-  await expect(page.getByText('Edición Temporada', { exact: true })).toHaveCount(0)
+  const diagnostico = page.getByRole('article')
+  await expect(diagnostico).toBeVisible()
+  await expect(diagnostico.getByText('Edición Temporada', { exact: true })).toHaveCount(0)
   await page.emulateMedia({ media: 'screen' })
   await esencial.check()
 

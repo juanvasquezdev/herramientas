@@ -41,10 +41,6 @@
   object-fit: contain;
 }
 
-.doc-temporada {
-  display: none;
-}
-
 .doc-credito {
   position: relative;
   margin-top: 26px;
@@ -85,33 +81,33 @@
   .doc-carta {
     page: carta;
   }
+}
 
-  .doc-encabezado-marca {
-    border-bottom: 1px solid var(--doc-color, var(--texto));
-  }
+.doc :where(.doc-encabezado-marca) {
+  border-bottom: 1px solid var(--doc-color, var(--texto));
+}
 
-  .doc-encabezado-marca .doc-tipo {
-    color: var(--doc-color, var(--texto));
-  }
+:where(.doc .doc-encabezado-marca) .doc-tipo {
+  color: var(--doc-color, var(--texto));
+}
 
-  .doc-encabezado-temporada {
-    --tinta-temporada: #8c6b2e;
-    border-bottom: 3px double var(--tinta-temporada);
-  }
+.doc-encabezado-temporada {
+  --tinta-temporada: #8c6b2e;
+  border-bottom: 3px double var(--tinta-temporada);
+}
 
-  .doc-temporada {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 5px;
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--tinta-temporada);
-  }
+.doc-temporada {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--tinta-temporada);
+}
 
-  .doc-temporada svg {
-    flex: none;
-  }
+.doc-temporada svg {
+  flex: none;
 }
 
 .doc-encabezado-navidad {

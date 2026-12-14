@@ -36,6 +36,7 @@ const paquetes: Record<PaqueteMarca, { nombre: string; descripcion: string }> = 
 export function TarjetaPerfil({ perfil, cambiar, reemplazar, aviso }: Props) {
   const selector = useRef<HTMLInputElement>(null)
   const idPaquetes = useId()
+  const idVistaPrevia = useId()
   const solicitud = useRef(0)
   const [errorLogo, setErrorLogo] = useState('')
   const [color, setColor] = useState(perfil.colorDocumento ?? '')
@@ -192,9 +193,17 @@ export function TarjetaPerfil({ perfil, cambiar, reemplazar, aviso }: Props) {
         Las ediciones de temporada van hasta el 6 de enero de 2027.
       </p>
 
-      <section aria-label="Vista previa del encabezado" className={estilos.vista}>
-        <h3 className="ui-rotulo">Vista previa del encabezado</h3>
-        <MembreteDeMarca perfil={perfil} tipo="Documento" renglones={[]} />
+      <p className="ui-ayuda">
+        Las ediciones se imprimen en el Cotizador, la Propuesta y Precio y rentabilidad.
+      </p>
+
+      <section aria-labelledby={idVistaPrevia} className={estilos.vistaPaquete}>
+        <h3 id={idVistaPrevia} className="ui-rotulo">
+          Vista previa del encabezado con el paquete {paquetes[perfil.paquete].nombre}
+        </h3>
+        <div className={`doc ${estilos.papelPrevia}`} aria-hidden="true">
+          <MembreteDeMarca perfil={perfil} tipo="Documento" renglones={[]} admiteTemporada />
+        </div>
       </section>
       <ArchivoMarca perfil={perfil} alReemplazar={aplicarMarca} />
     </Tarjeta>
