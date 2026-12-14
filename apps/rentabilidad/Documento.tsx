@@ -95,7 +95,7 @@ export function Documento({ perfil, analisis, resultado }: Props) {
           {promocion.contribucion <= 0 && <p>Con esta promoción pierdes plata en cada venta.</p>}
         </>
       )}
-      <CreditoDocumento perfil={perfil} />
+      <CreditoDocumento perfil={perfil} admiteTemporada />
     </article>
   )
 }
