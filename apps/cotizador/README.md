@@ -39,7 +39,7 @@ Escribe el nombre, el contacto, el NIT y el sitio web. Puedes subir, cambiar o q
 1. Pulsa **Descargar mi marca** para guardar como JSON el logo, los datos de la empresa y las preferencias del documento.
 2. Pulsa **Cargar una marca** para abrir un archivo de marca de hasta 1 MB. Revisa el encabezado y confirma con **Reemplazar mi marca**. Si el color del archivo queda muy claro sobre blanco, verás un aviso y la hoja usará negro.
 
-Activa **Edición Temporada en mis documentos** para agregar una estrella y una línea doble al imprimir el Cotizador, la Propuesta de servicios o Precio y rentabilidad. La casilla empieza apagada. Antes de enviar la hoja, revisa el sello, el logo y el NIT en **Exportar PDF**. Puedes desmarcar **Mostrar «Hecho con H&J Open» en mis documentos** si lo prefieres.
+En **Paquete de personalización**, elige **Esencial** para usar tu marca, **Temporada** para sumar el sello con estrella o **Navidad** para añadir los adornos navideños. Las ediciones de temporada van hasta el **6 de enero de 2027** y se imprimen en el Cotizador, la Propuesta de servicios y Precio y rentabilidad. Antes de enviar la hoja, revisa el logo, el NIT y el encabezado en **Exportar PDF**. Puedes desmarcar **Mostrar «Hecho con H&J Open» en mis documentos** si lo prefieres.
 
 ![Encabezado de la cotización impresa con el sello de Edición Temporada](../../docs/sello-temporada.png)
 

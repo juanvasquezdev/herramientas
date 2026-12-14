@@ -32,7 +32,15 @@ Cada carpeta tiene su propio README con el problema que resuelve, una captura y 
 
 Usa **Descargar mi marca** para llevar esos datos a otro navegador. Allí, pulsa **Cargar una marca**, selecciona el archivo JSON, revisa el encabezado y confirma con **Reemplazar mi marca**. [Ver los pasos y límites del archivo.](apps/cotizador/README.md#tu-marca)
 
-Activa **Edición Temporada en mis documentos** si quieres imprimir el sello en el Cotizador, Propuesta de servicios y Precio y rentabilidad. La casilla empieza apagada.
+En **Paquete de personalización**, elige cómo quieres presentar tu marca.
+
+- **Esencial** es el paquete inicial y muestra tu marca en los documentos.
+- **Temporada** añade el sello Edición Temporada con una estrella y un filete champán.
+- **Navidad** añade una guirnalda de pino, copos y filetes rojos y verdes.
+
+Puedes revisar el encabezado al elegir el paquete. El sello de Temporada y los adornos de Navidad se imprimen en el Cotizador, Propuesta de servicios y Precio y rentabilidad. Las ediciones de temporada van hasta el **6 de enero de 2027**.
+
+![Vista de impresión del Cotizador en carta con Edición Navidad, una guirnalda y datos de ejemplo](docs/cotizador-navidad.png)
 
 ## Correrlo
 
