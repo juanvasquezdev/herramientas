@@ -31,7 +31,7 @@ describe('perfilDelCotizadorViejo', () => {
       nombre: 'Taller',
       correo: 'hola@taller.co',
       telefono: '300',
-      edicionTemporada: false,
+      paquete: 'esencial',
     })
   })
 

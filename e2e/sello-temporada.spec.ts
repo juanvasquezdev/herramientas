@@ -6,9 +6,10 @@ test('el sello es opcional y aparece solo al imprimir los tres documentos de tem
   page,
 }) => {
   await page.goto('/cotizador')
-  const casilla = page.getByRole('checkbox', { name: 'Edición Temporada en mis documentos' })
-  await expect(casilla).toBeVisible()
-  await expect(casilla).not.toBeChecked()
+  const temporada = page.getByRole('radio', { name: 'Temporada', exact: true })
+  const esencial = page.getByRole('radio', { name: 'Esencial', exact: true })
+  await expect(temporada).toBeVisible()
+  await expect(esencial).toBeChecked()
   await campoDe(page, 'Tu marca', 'Nombre').fill('Taller Órbita Nébula')
   await campoDe(page, 'Tu marca', 'NIT').fill('00.613-P')
   await campoDe(page, 'Tu marca', 'Color del documento').fill('#243A55')
@@ -16,11 +17,11 @@ test('el sello es opcional y aparece solo al imprimir los tres documentos de tem
   await expect(
     page.getByRole('region', { name: 'Vista previa del encabezado' }).getByRole('img'),
   ).toBeVisible()
-  await casilla.check()
+  await temporada.check()
 
   for (const ruta of herramientas) {
     await page.goto(ruta)
-    await expect(casilla).toBeChecked()
+    await expect(temporada).toBeChecked()
     const sello = page.getByText('Edición Temporada', { exact: true })
     await expect(sello).toBeHidden()
     await page.emulateMedia({ media: 'print' })
@@ -35,16 +36,16 @@ test('el sello es opcional y aparece solo al imprimir los tres documentos de tem
   }
 
   await page.goto('/diagnostico')
-  await expect(casilla).toBeChecked()
+  await expect(temporada).toBeChecked()
   await page.emulateMedia({ media: 'print' })
   await expect(page.getByRole('article')).toBeVisible()
   await expect(page.getByText('Edición Temporada', { exact: true })).toHaveCount(0)
   await page.emulateMedia({ media: 'screen' })
-  await casilla.uncheck()
+  await esencial.check()
 
   for (const ruta of herramientas) {
     await page.goto(ruta)
-    await expect(casilla).not.toBeChecked()
+    await expect(esencial).toBeChecked()
     await page.emulateMedia({ media: 'print' })
     await expect(page.getByRole('article')).toBeVisible()
     await expect(page.getByText('Edición Temporada', { exact: true })).toHaveCount(0)

@@ -3,7 +3,13 @@ import { type ChangeEvent, useEffect, useId, useRef, useState } from 'react'
 import { ArchivoMarca } from './ArchivoMarca'
 import { MembreteDeMarca } from './documento'
 import { prepararLogo } from './logo'
-import { esColorDocumento, LARGOS_PERFIL, type Perfil } from './perfil'
+import {
+  esColorDocumento,
+  LARGOS_PERFIL,
+  PAQUETES_MARCA,
+  type PaqueteMarca,
+  type Perfil,
+} from './perfil'
 import estilos from './tarjetaPerfil.module.css'
 import { Aviso, Boton, Campo, Tarjeta } from './ui'
 
@@ -14,10 +20,22 @@ interface Props {
   aviso: string
 }
 
+const paquetes: Record<PaqueteMarca, { nombre: string; descripcion: string }> = {
+  esencial: { nombre: 'Esencial', descripcion: 'Tu marca en tus documentos.' },
+  temporada: {
+    nombre: 'Temporada',
+    descripcion: 'Tu marca y el sello Edición Temporada en la hoja.',
+  },
+  navidad: {
+    nombre: 'Navidad',
+    descripcion: 'Tu marca con la edición navideña: colores y adornos de Navidad en la hoja.',
+  },
+}
+
 /** Los datos que aparecen en el encabezado de los documentos de la empresa. */
 export function TarjetaPerfil({ perfil, cambiar, reemplazar, aviso }: Props) {
   const selector = useRef<HTMLInputElement>(null)
-  const ayudaTemporada = useId()
+  const idPaquetes = useId()
   const solicitud = useRef(0)
   const [errorLogo, setErrorLogo] = useState('')
   const [color, setColor] = useState(perfil.colorDocumento ?? '')
@@ -146,17 +164,32 @@ export function TarjetaPerfil({ perfil, cambiar, reemplazar, aviso }: Props) {
         <span>Mostrar «Hecho con H&J Open» en mis documentos</span>
       </label>
 
-      <label className={estilos.casilla}>
-        <input
-          type="checkbox"
-          checked={perfil.edicionTemporada}
-          aria-describedby={ayudaTemporada}
-          onChange={(e) => cambiar({ edicionTemporada: e.target.checked })}
-        />
-        <span>Edición Temporada en mis documentos</span>
-      </label>
-      <p id={ayudaTemporada} className="ui-ayuda">
-        Se imprime en el Cotizador, la Propuesta y Precio y rentabilidad.
+      <fieldset className={estilos.paquetes} aria-describedby={`${idPaquetes}-fecha`}>
+        <legend className="ui-etiqueta">Paquete de personalización</legend>
+        {PAQUETES_MARCA.map((paquete) => {
+          const id = `${idPaquetes}-${paquete}`
+          return (
+            <label className={estilos.paquete} key={paquete}>
+              <input
+                type="radio"
+                name={idPaquetes}
+                checked={perfil.paquete === paquete}
+                aria-labelledby={`${id}-nombre`}
+                aria-describedby={`${id}-descripcion`}
+                onChange={() => cambiar({ paquete })}
+              />
+              <span>
+                <strong id={`${id}-nombre`}>{paquetes[paquete].nombre}</strong>
+                <span id={`${id}-descripcion`} className={estilos.descripcionPaquete}>
+                  {paquetes[paquete].descripcion}
+                </span>
+              </span>
+            </label>
+          )
+        })}
+      </fieldset>
+      <p id={`${idPaquetes}-fecha`} className="ui-ayuda">
+        Las ediciones de temporada van hasta el 6 de enero de 2027.
       </p>
 
       <section aria-label="Vista previa del encabezado" className={estilos.vista}>
