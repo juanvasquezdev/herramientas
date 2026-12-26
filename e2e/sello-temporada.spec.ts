@@ -1,4 +1,6 @@
-import { campoDe, expect, test } from './apoyo'
+import { campoDe, EN_TEMPORADA, expect, test } from './apoyo'
+
+test.beforeEach(({ page }) => page.clock.setFixedTime(EN_TEMPORADA))
 
 const herramientas = ['/cotizador', '/propuesta', '/rentabilidad']
 

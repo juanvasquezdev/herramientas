@@ -21,6 +21,9 @@ export const test = base.extend<{ sinErroresDeConsola: undefined }>({
 
 export { expect }
 
+/** Una fecha con las ediciones de temporada vigentes, para que sus pruebas no venzan con ellas. */
+export const EN_TEMPORADA = new Date('2026-12-26T10:00:00-05:00')
+
 /** El campo `etiqueta` dentro de la tarjeta que tiene ese título. */
 export function campoDe(page: Page, tarjeta: string, etiqueta: string) {
   return page

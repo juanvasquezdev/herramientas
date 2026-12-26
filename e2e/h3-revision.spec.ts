@@ -2,7 +2,9 @@ import type { Page } from '@playwright/test'
 import { CLAVE_GUARDADO as CLAVE_COTIZADOR, cotizacionInicial } from '../apps/cotizador/cotizacion'
 import { CLAVE_GUARDADO as CLAVE_PROPUESTA, propuestaInicial } from '../apps/propuesta/modelo'
 import { analisisInicial, CLAVE_GUARDADO as CLAVE_RENTABILIDAD } from '../apps/rentabilidad/modelo'
-import { desbordeHorizontal, expect, test } from './apoyo'
+import { desbordeHorizontal, EN_TEMPORADA, expect, test } from './apoyo'
+
+test.beforeEach(({ page }) => page.clock.setFixedTime(EN_TEMPORADA))
 
 const rutas = ['/cotizador', '/rentabilidad', '/propuesta', '/diagnostico']
 const cotizacion = {

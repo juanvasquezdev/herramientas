@@ -12,6 +12,7 @@ import {
 } from './perfil'
 import estilos from './tarjetaPerfil.module.css'
 import { Aviso, Boton, Campo, Tarjeta } from './ui'
+import { usePaqueteVigente } from './vigencia'
 
 interface Props {
   perfil: Perfil
@@ -40,6 +41,8 @@ export function TarjetaPerfil({ perfil, cambiar, reemplazar, aviso }: Props) {
   const solicitud = useRef(0)
   const [errorLogo, setErrorLogo] = useState('')
   const [color, setColor] = useState(perfil.colorDocumento ?? '')
+  const { vigente, paquete: elegido } = usePaqueteVigente(perfil.paquete)
+  const ofrecidos = vigente ? PAQUETES_MARCA : (['esencial'] as const)
   const colorInvalido = color !== '' && !esColorDocumento(color)
 
   useEffect(
@@ -165,16 +168,19 @@ export function TarjetaPerfil({ perfil, cambiar, reemplazar, aviso }: Props) {
         <span>Mostrar «Hecho con H&J Open» en mis documentos</span>
       </label>
 
-      <fieldset className={estilos.paquetes} aria-describedby={`${idPaquetes}-fecha`}>
+      <fieldset
+        className={estilos.paquetes}
+        aria-describedby={vigente ? `${idPaquetes}-fecha` : undefined}
+      >
         <legend className="ui-etiqueta">Paquete de personalización</legend>
-        {PAQUETES_MARCA.map((paquete) => {
+        {ofrecidos.map((paquete) => {
           const id = `${idPaquetes}-${paquete}`
           return (
             <label className={estilos.paquete} key={paquete}>
               <input
                 type="radio"
                 name={idPaquetes}
-                checked={perfil.paquete === paquete}
+                checked={elegido === paquete}
                 aria-labelledby={`${id}-nombre`}
                 aria-describedby={`${id}-descripcion`}
                 onChange={() => cambiar({ paquete })}
@@ -189,17 +195,21 @@ export function TarjetaPerfil({ perfil, cambiar, reemplazar, aviso }: Props) {
           )
         })}
       </fieldset>
-      <p id={`${idPaquetes}-fecha`} className="ui-ayuda">
-        Las ediciones de temporada van hasta el 6 de enero de 2027.
-      </p>
+      {vigente && (
+        <>
+          <p id={`${idPaquetes}-fecha`} className="ui-ayuda">
+            Las ediciones de temporada van hasta el 6 de enero de 2027.
+          </p>
 
-      <p className="ui-ayuda">
-        Las ediciones se imprimen en el Cotizador, la Propuesta y Precio y rentabilidad.
-      </p>
+          <p className="ui-ayuda">
+            Las ediciones se imprimen en el Cotizador, la Propuesta y Precio y rentabilidad.
+          </p>
+        </>
+      )}
 
       <section aria-labelledby={idVistaPrevia} className={estilos.vistaPaquete}>
         <h3 id={idVistaPrevia} className="ui-rotulo">
-          Vista previa del encabezado con el paquete {paquetes[perfil.paquete].nombre}
+          Vista previa del encabezado con el paquete {paquetes[elegido].nombre}
         </h3>
         <div className={`doc ${estilos.papelPrevia}`} aria-hidden="true">
           <MembreteDeMarca perfil={perfil} tipo="Documento" renglones={[]} admiteTemporada />
