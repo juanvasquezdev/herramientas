@@ -38,7 +38,9 @@ En **Paquete de personalización**, elige cómo quieres presentar tu marca.
 - **Temporada** añade el sello Edición Temporada con una estrella y un filete champán.
 - **Navidad** añade una guirnalda de pino, copos y filetes rojos y verdes.
 
-Puedes revisar el encabezado al elegir el paquete. El sello de Temporada y los adornos de Navidad se imprimen en el Cotizador, Propuesta de servicios y Precio y rentabilidad. Las ediciones de temporada van hasta el **6 de enero de 2027**.
+Puedes revisar el encabezado al elegir el paquete. El sello de Temporada y los adornos de Navidad se imprimen en el Cotizador, Propuesta de servicios y Precio y rentabilidad. Las ediciones de temporada van hasta el **6 de enero de 2027**, en hora de Bogotá.
+
+Desde el 7 de enero, **Tu marca** ofrece solo Esencial. Si tenías Temporada o Navidad, tus hojas salen como Esencial y conservas el nombre, el logo, los datos y los consecutivos. También puedes seguir cargando un archivo de marca de temporada.
 
 ![Vista de impresión del Cotizador en carta con Edición Navidad, una guirnalda y datos de ejemplo](docs/cotizador-navidad.png)
 
@@ -86,6 +88,7 @@ npm run e2e
 │   ├── documento.tsx        el membrete de los PDF
 │   ├── useGuardadoLocal.ts  un useState que no se pierde al recargar
 │   ├── perfil.ts            los datos de la empresa, compartidos entre herramientas
+│   ├── vigencia.ts          hasta cuándo se muestran las ediciones de temporada
 │   ├── archivoDeRespaldo.ts la copia de seguridad en un archivo
 │   ├── numero.ts, dinero.ts, fecha.ts   leer y dar formato
 │   ├── csv.ts, archivo.ts   exportar a Excel y descargar
@@ -110,6 +113,7 @@ Dentro de cada herramienta el código se parte igual:
 - **Cada herramienta se carga cuando se abre.** El registro usa `lazy()`, así la página de inicio no baja el código de las demás. Las dos que usan visión por computador pesan varios megas y solo los paga quien las abre.
 - **Los datos de uso se quedan en el navegador.** Las herramientas que ofrecen la descarga de una copia de seguridad permiten conservar su trabajo en otro lugar si el navegador borra los datos.
 - **Lo guardado se valida al leerlo y tiene versión.** Si el dato está dañado, la herramienta arranca limpia en vez de romperse. Si es de una versión anterior, se migra.
+- **La temporada termina al mostrar, no al guardar.** La fecha de cierre se compara cuando se dibuja la tarjeta o la hoja. El paquete que la persona guardó no se toca.
 - **Las cuentas se prueban sin navegador.** La lógica de los cálculos corre aparte del formulario y tiene sus propias pruebas.
 - **El PDF sale de la impresión del navegador.** Una hoja de estilos de impresión muestra el documento y oculta el formulario. No hace falta ninguna librería de PDF.
 - **Los gráficos están hechos a mano en SVG.** Son tres tipos y una librería de gráficos pesaría más que todo el resto del sitio. Los de columnas y de línea se pueden leer con teclado y traen sus datos en una tabla.

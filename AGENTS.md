@@ -4,18 +4,19 @@ Este repositorio reúne herramientas gratuitas para negocios y deporte que funci
 
 ## Antes de trabajar
 
-- En el equipo de desarrollo, el contexto de H&J Company Systems está en `C:\Workspace\projects\hj-contexto`. Lee primero `CONTEXTO-CODEX.md`. Si usas Claude Code, lee también `ESTADO.md`.
+- En el equipo de desarrollo, el contexto de H&J Company Systems está en `C:\Workspace\projects\hj-contexto`. Lee primero `ESTADO.md`.
 - Lee el encargo activo y el `README.md` del repositorio. Si encuentras cambios ajenos en el directorio de trabajo, consérvalos y déjalos anotados.
 - `Claude outputs/` contiene notas de trabajo y está fuera de Git. El repositorio es público. Mantén por fuera los secretos y los datos reales.
 
 ## Desarrollo y pruebas
 
-- `npm run dev` abre el sitio local.
+- `npm run dev` abre el sitio local, solo en este equipo. `npm run dev:celular` lo abre a la red para probar desde el celular: solo en la wifi de la casa, y se apaga al terminar.
 - `npm run check` revisa tipos, Biome, pruebas unitarias y compilación.
 - `npm run e2e` prueba en Chromium el sitio compilado.
 - La base visual es blanco, negro y grises. Usa los tokens de `shared/ui.css` y reserva el rojo para los errores o las pérdidas. Revisa claro y oscuro a 390, 1360 y 1440 px, contraste AA, foco visible, objetivos de 44 px y movimiento reducido.
 - Crea la pantalla en `apps/<herramienta>/` con exportación por defecto. Separa las cuentas en funciones puras con pruebas, reutiliza `shared/` y agrega la ficha con carga diferida en `src/herramientas.ts`. El registro alimenta las rutas, el inicio y la barra inferior. Agrega un README con el uso y una captura.
 - Valida entradas y datos al leerlos. Guarda en `localStorage` con una clave versionada y conserva la migración cuando aplique. Usa datos ficticios en pruebas y ejemplos. Mantén los datos de uso en el navegador, sin cuentas, analítica ni envíos a terceros. Usa enteros o decimales seguros para dinero.
+- Las ediciones Temporada y Navidad van hasta el 6 de enero de 2027, en hora de Bogotá. La fecha vive en `shared/vigencia.ts` y se aplica al mostrar: el paquete guardado no se reescribe. Las pruebas de temporada fijan su fecha con `EN_TEMPORADA`, de `e2e/apoyo.ts`.
 
 ## Git
 
