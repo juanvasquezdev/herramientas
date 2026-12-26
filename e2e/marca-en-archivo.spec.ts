@@ -1,5 +1,7 @@
 import { crearRespaldo } from '../shared/archivoDeRespaldo'
-import { campoDe, expect, test } from './apoyo'
+import { campoDe, EN_TEMPORADA, expect, test } from './apoyo'
+
+test.beforeEach(({ page }) => page.clock.setFixedTime(EN_TEMPORADA))
 
 test('el archivo lleva la marca a otro navegador y el SVG se rechaza', async ({
   page,
@@ -21,6 +23,7 @@ test('el archivo lleva la marca a otro navegador y el SVG se rechaza', async ({
   const contexto = await browser.newContext()
   try {
     const nueva = await contexto.newPage()
+    await nueva.clock.setFixedTime(EN_TEMPORADA)
     const url = new URL('/cotizador', page.url())
     const externas: string[] = []
     nueva.on('request', (solicitud) => {

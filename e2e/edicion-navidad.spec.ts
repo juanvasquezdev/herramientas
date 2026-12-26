@@ -1,7 +1,9 @@
 import type { Page } from '@playwright/test'
 import { CLAVE_GUARDADO, cotizacionInicial } from '../apps/cotizador/cotizacion'
 import { CLAVE_PERFIL, type PaqueteMarca, perfilVacio } from '../shared/perfil'
-import { expect, test } from './apoyo'
+import { EN_TEMPORADA, expect, test } from './apoyo'
+
+test.beforeEach(({ page }) => page.clock.setFixedTime(EN_TEMPORADA))
 
 const rutas = ['/cotizador', '/propuesta', '/rentabilidad']
 const paquetes = [

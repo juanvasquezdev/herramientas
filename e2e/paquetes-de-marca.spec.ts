@@ -1,4 +1,6 @@
-import { desbordeHorizontal, expect, test } from './apoyo'
+import { desbordeHorizontal, EN_TEMPORADA, expect, test } from './apoyo'
+
+test.beforeEach(({ page }) => page.clock.setFixedTime(EN_TEMPORADA))
 
 test('H4 conserva cada paquete al recargar y permite elegirlo con el teclado a 390 px', async ({
   page,

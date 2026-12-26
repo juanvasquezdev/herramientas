@@ -1,4 +1,6 @@
-import { campoDe, desbordeHorizontal, expect, test } from './apoyo'
+import { campoDe, desbordeHorizontal, EN_TEMPORADA, expect, test } from './apoyo'
+
+test.beforeEach(({ page }) => page.clock.setFixedTime(EN_TEMPORADA))
 
 const nombre = 'Taller Lumirama'
 const paquetes = ['Esencial', 'Temporada', 'Navidad'] as const
