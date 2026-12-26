@@ -25,7 +25,7 @@ export function Marco() {
   const anterior = useRef(pathname)
 
   useEffect(() => {
-    document.title = actual ? `${actual.nombre} · Herramientas` : 'Herramientas'
+    document.title = actual ? `${actual.nombre} · H&J Open` : 'H&J Open'
   }, [actual])
 
   // Al cambiar de pantalla se vuelve arriba y el foco pasa al contenido nuevo, que es lo
