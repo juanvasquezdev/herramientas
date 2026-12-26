@@ -9,6 +9,7 @@
   },
   "scripts": {
     "dev": "vite",
+    "dev:celular": "vite --host",
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",

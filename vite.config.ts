@@ -3,10 +3,6 @@ import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
   plugins: [react()],
-  server: {
-    // Para abrir el sitio desde el celular por la IP de la red local.
-    host: true,
-  },
   test: {
     // Las pruebas son de lógica pura, así que no necesitan simular un navegador.
     environment: 'node',
