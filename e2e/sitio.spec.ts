@@ -3,6 +3,7 @@ import { desbordeHorizontal, expect, test } from './apoyo'
 
 test('el inicio muestra todas las herramientas del registro', async ({ page }) => {
   await page.goto('/')
+  await expect(page).toHaveTitle('H&J Open')
   // Se busca dentro del contenido: la barra de abajo también tiene un enlace por herramienta.
   const contenido = page.getByRole('main')
   await expect(contenido.getByRole('heading', { level: 1, name: 'Herramientas' })).toBeVisible()
@@ -26,7 +27,7 @@ for (const { ruta, nombre } of herramientas) {
   test(`${nombre}: abre por su dirección y cabe en un celular`, async ({ page }) => {
     await page.goto(`/${ruta}`)
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-    await expect(page).toHaveTitle(`${nombre} · Herramientas`)
+    await expect(page).toHaveTitle(`${nombre} · H&J Open`)
 
     await page.setViewportSize({ width: 390, height: 844 })
     expect(await desbordeHorizontal(page)).toBeLessThanOrEqual(0)
