@@ -48,8 +48,10 @@ Necesita Node 22.22 o más reciente.
 
 ```bash
 npm install
-npm run dev      # abre el sitio en http://localhost:5173
+npm run dev      # abre el sitio en http://localhost:5173, solo en este equipo
 ```
+
+Para probarlo desde el celular usa `npm run dev:celular` y abre la dirección que aparece como **Network**. Hazlo solo en la wifi de tu casa y apágalo al terminar.
 
 Otros comandos:
 
