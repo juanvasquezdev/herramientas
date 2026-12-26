@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 import type { Perfil } from './perfil'
+import { usePaqueteVigente } from './vigencia'
 import './documento.css'
 
 export const COLORES_NAVIDAD = {
@@ -70,8 +71,9 @@ interface Props {
 
 /** El encabezado que comparten todos los documentos que se imprimen. */
 export function Membrete({ marca, detalle, tipo, renglones, perfil, admiteTemporada }: Props) {
-  const temporada = admiteTemporada && perfil?.paquete === 'temporada'
-  const navidad = admiteTemporada && perfil?.paquete === 'navidad'
+  const { paquete } = usePaqueteVigente(perfil?.paquete)
+  const temporada = admiteTemporada && paquete === 'temporada'
+  const navidad = admiteTemporada && paquete === 'navidad'
   const color: CSSProperties & { '--doc-color'?: string } = {
     '--doc-color': perfil?.colorDocumento,
     ...(navidad && tintaNavidad),
@@ -149,8 +151,9 @@ export function CreditoDocumento({
   perfil,
   admiteTemporada,
 }: Pick<PropsDeMarca, 'perfil' | 'admiteTemporada'>) {
+  const { paquete } = usePaqueteVigente(perfil.paquete)
   const credito = perfil.mostrarCredito !== false
-  const navidad = admiteTemporada && perfil.paquete === 'navidad'
+  const navidad = admiteTemporada && paquete === 'navidad'
   if (!credito && !navidad) return null
 
   return (
