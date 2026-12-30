@@ -3,10 +3,13 @@ import { herramientas } from './herramientas'
 import { Inicio } from './Inicio'
 import { Marco } from './Marco'
 import { MarcoHerramienta } from './MarcoHerramienta'
+import { Politica } from './Politica'
+import { politicas } from './politicas'
 import estilos from './sitio.module.css'
 
 /**
- * Las rutas salen del registro: una por herramienta, más el inicio y la de "no existe".
+ * Las rutas salen del registro: una por herramienta, más el inicio, las dos políticas y la de
+ * "no existe".
  * Todas van dentro del Marco, que es lo que no cambia al pasar de una a otra.
  */
 export function App() {
@@ -19,6 +22,13 @@ export function App() {
             key={herramienta.ruta}
             path={herramienta.ruta}
             element={<MarcoHerramienta herramienta={herramienta} />}
+          />
+        ))}
+        {politicas.map((politica) => (
+          <Route
+            key={politica.ruta}
+            path={politica.ruta}
+            element={<Politica politica={politica} />}
           />
         ))}
         <Route path="*" element={<NoEncontrada />} />

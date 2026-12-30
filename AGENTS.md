@@ -16,6 +16,7 @@ Este repositorio reúne herramientas gratuitas para negocios y deporte que funci
 - La base visual es blanco, negro y grises. Usa los tokens de `shared/ui.css` y reserva el rojo para los errores o las pérdidas. Revisa claro y oscuro a 390, 1360 y 1440 px, contraste AA, foco visible, objetivos de 44 px y movimiento reducido.
 - Crea la pantalla en `apps/<herramienta>/` con exportación por defecto. Separa las cuentas en funciones puras con pruebas, reutiliza `shared/` y agrega la ficha con carga diferida en `src/herramientas.ts`. El registro alimenta las rutas, el inicio y la barra inferior. Agrega un README con el uso y una captura.
 - Valida entradas y datos al leerlos. Guarda en `localStorage` con una clave versionada y conserva la migración cuando aplique. Usa datos ficticios en pruebas y ejemplos. Mantén los datos de uso en el navegador, sin cuentas, analítica ni envíos a terceros. Usa enteros o decimales seguros para dinero.
+- Las políticas viven en `src/politicas.ts` y las cabeceras de seguridad en `vercel.json`. Si una herramienta necesita conectarse a otro lugar, primero se decide con Juan y se cambian las dos.
 - Las ediciones Temporada y Navidad van hasta el 6 de enero de 2027, en hora de Bogotá. La fecha vive en `shared/vigencia.ts` y se aplica al mostrar: el paquete guardado no se reescribe. Las pruebas de temporada fijan su fecha con `EN_TEMPORADA`, de `e2e/apoyo.ts`.
 
 ## Git

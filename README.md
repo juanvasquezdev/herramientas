@@ -97,6 +97,7 @@ npm run e2e
 │   ├── herramientas.ts      el registro: de aquí salen las rutas, el inicio y la barra de abajo
 │   ├── Marco.tsx            lo que no cambia entre pantallas: las dos barras y la entrada animada
 │   ├── MarcoHerramienta.tsx le pasa a cada herramienta su categoría y su ícono
+│   ├── politicas.ts         la privacidad y los términos; Politica.tsx los muestra
 │   └── Inicio.tsx
 └── e2e/                   pruebas de punta a punta (Playwright)
 ```
@@ -117,7 +118,8 @@ Dentro de cada herramienta el código se parte igual:
 - **Las cuentas se prueban sin navegador.** La lógica de los cálculos corre aparte del formulario y tiene sus propias pruebas.
 - **El PDF sale de la impresión del navegador.** Una hoja de estilos de impresión muestra el documento y oculta el formulario. No hace falta ninguna librería de PDF.
 - **Los gráficos están hechos a mano en SVG.** Son tres tipos y una librería de gráficos pesaría más que todo el resto del sitio. Los de columnas y de línea se pueden leer con teclado y traen sus datos en una tabla.
-- **El video y la cámara no salen del equipo.** La detección corre en el navegador con MediaPipe. Lo único que se descarga es el modelo, desde los servidores de Google, la primera vez.
+- **El video y la cámara no salen del equipo.** La detección corre en el navegador con MediaPipe. Lo único que se descarga es el modelo, desde los servidores de Google, la primera vez. Esa librería también intenta mandarle a Google mediciones de su rendimiento: la política de `vercel.json` no deja que salgan.
+- **El navegador solo hace lo que está en la lista.** `vercel.json` manda las cabeceras de seguridad: qué guiones corren, a dónde se puede conectar el sitio y que la cámara es solo suya. La vista previa usa las mismas, así que las pruebas de punta a punta corren con ellas.
 - **Biome en vez de ESLint y Prettier.** Hace las dos cosas con una sola configuración y ya funciona con TypeScript 7.
 - **Dos temas con las mismas variables.** Los colores viven en variables de CSS que se definen dos veces, una por tema. Ninguna herramienta sabe en qué tema está. El tema sigue al equipo hasta que la persona elige; un script mínimo en `index.html` lo pone antes de pintar, para que no se vea un destello. Lo que se imprime sale siempre en claro.
 - **La base es la de Nudo y de todos los sistemas de H&J.** Blanco y negro puro (`#FAFAFA` y `#0A0A0A`) con grises neutros y sin color de acento. Las categorías ya no tienen color: se distinguen por su nombre y su ícono. Cada pantalla sigue recibiendo su color en `--c`, que ahora es la tinta, así que ninguna herramienta tuvo que cambiar. Los colores de estado (bien, alerta, mal) y los de los gráficos de varias series se quedan, porque dicen algo.
@@ -139,6 +141,12 @@ Un cuidado con los nombres: dos archivos de la misma carpeta no pueden llamarse 
 ## Stack
 
 React 19, TypeScript, Vite, React Router, Vitest, Playwright y Biome. MediaPipe para la detección de postura y de gestos. Tipografías Space Grotesk, Geist y Geist Mono. GitHub Actions corre tipos, lint, pruebas y build en Linux y en Windows, y las pruebas de punta a punta, en cada push a `main` y en cada pull request.
+
+## Privacidad, términos y licencia
+
+El sitio publica su [privacidad](https://juanvasquez-herramientas.vercel.app/privacidad) y sus [términos](https://juanvasquez-herramientas.vercel.app/terminos), con enlace al final de cada pantalla. Los textos viven en `src/politicas.ts` y dicen solo lo que el sitio hace: si una herramienta empieza a mandar algo afuera, eso cambia primero.
+
+El código es de Juan José Vásquez, con todos los derechos reservados (ver [`LICENSE`](LICENSE)). Está a la vista para que se pueda revisar. Las licencias de lo que hicieron otros están en `public/licencias.txt`, que se vuelve a escribir con `node scripts/licencias.mjs` cuando entra una dependencia nueva. Para reportar una falla de seguridad, sigue [`SECURITY.md`](SECURITY.md).
 
 ---
 
