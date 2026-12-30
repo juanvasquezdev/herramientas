@@ -1,6 +1,8 @@
 import { useMemo } from 'react'
 import { ContextoIdentidad } from '../shared/identidad'
 import { type Herramienta, NOMBRE_DE_CATEGORIA } from './herramientas'
+import { EnlacesLegales } from './Politica'
+import estilos from './sitio.module.css'
 
 interface Props {
   herramienta: Herramienta
@@ -11,7 +13,7 @@ interface Props {
  * encabezado la pinte. El color de la categoría lo pone el Marco en toda la página.
  */
 export function MarcoHerramienta({ herramienta }: Props) {
-  const { categoria, Icono, Pantalla } = herramienta
+  const { categoria, Icono, Pantalla, ancha } = herramienta
   const identidad = useMemo(
     () => ({ categoria: NOMBRE_DE_CATEGORIA[categoria], Icono }),
     [categoria, Icono],
@@ -20,6 +22,9 @@ export function MarcoHerramienta({ herramienta }: Props) {
   return (
     <ContextoIdentidad value={identidad}>
       <Pantalla />
+      <EnlacesLegales
+        className={ancha ? estilos.legalesDeHerramientaAncha : estilos.legalesDeHerramienta}
+      />
     </ContextoIdentidad>
   )
 }

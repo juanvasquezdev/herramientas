@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { contarPorCategoria, type FiltroCategoria, filtrar, leerCategoria } from './filtro'
 import { type Categoria, herramientas, NOMBRE_DE_CATEGORIA } from './herramientas'
+import { EnlacesLegales } from './Politica'
 import estilos from './sitio.module.css'
 
 const REPO = 'https://github.com/juanvasquezdev/herramientas'
@@ -158,6 +159,7 @@ export function Inicio() {
         <span>
           Hecho por <a href={PORTAFOLIO}>Juan Vasquez</a> · H&amp;J Company Systems
         </span>
+        <EnlacesLegales />
         <a href={REPO}>
           Código en GitHub <ArrowUpRight size={13} aria-hidden />
         </a>

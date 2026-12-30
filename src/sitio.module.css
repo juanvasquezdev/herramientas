@@ -524,7 +524,117 @@
   min-height: 44px;
 }
 
+/* ---------- Privacidad y términos ---------- */
+
+.legales {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  font-size: 0.8125rem;
+}
+
+.legales a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-underline-offset: 3px;
+  color: var(--texto-suave);
+}
+
+.legales a:hover {
+  color: var(--texto);
+}
+
+/* Al final de una herramienta se alinean con su página, que es angosta o ancha. */
+.legalesDeHerramienta,
+.legalesDeHerramientaAncha {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 20px 12px;
+}
+
+.legalesDeHerramientaAncha {
+  max-width: 1080px;
+}
+
+.politica p,
+.politica li {
+  max-width: 68ch;
+  margin: 0;
+  line-height: 1.6;
+  color: var(--texto-medio);
+}
+
+.politica .politicaEntrada {
+  max-width: 46ch;
+  margin-top: 20px;
+  font-size: 1.125rem;
+  color: var(--texto);
+}
+
+.politica .vigencia {
+  margin-top: 8px;
+  font-size: 0.875rem;
+  color: var(--texto-suave);
+}
+
+.politica section {
+  display: grid;
+  gap: 10px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--borde);
+}
+
+.politica h2 {
+  margin: 0;
+  font-family: var(--f-titulo);
+  font-size: 1.375rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.politica ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-inline-start: 20px;
+}
+
+.politica section a {
+  color: var(--texto);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.politica .legales {
+  margin-top: 32px;
+}
+
+/* El título y el contenido lado a lado cuando hay espacio: así se encuentra rápido una parte. */
+@media (min-width: 860px) {
+  .politica section {
+    grid-template-columns: 300px minmax(0, 1fr);
+    column-gap: 40px;
+  }
+
+  .politica section > * {
+    grid-column: 2;
+  }
+
+  .politica section > h2 {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
+
 @media (max-width: 640px) {
+  .legalesDeHerramienta,
+  .legalesDeHerramientaAncha {
+    padding-inline: 14px;
+  }
+
   :global(html) {
     --dock-relleno-arriba: 12px;
     --dock-relleno-abajo: 8px;

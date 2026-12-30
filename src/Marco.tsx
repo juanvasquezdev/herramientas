@@ -4,13 +4,19 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { unir } from '../shared/ui'
 import { useTema } from '../shared/useTema'
 import { type Herramienta, herramientas } from './herramientas'
+import { politicas } from './politicas'
 import estilos from './sitio.module.css'
 
 const ID_DEL_DOCK = 'cambiar-de-herramienta'
 
+/** `/cotizador/` da `cotizador`. */
+function rutaDe(direccion: string): string {
+  return direccion.replace(/^\/+|\/+$/g, '')
+}
+
 /** La herramienta de una dirección, o nada si es el inicio o una página que no existe. */
 function herramientaDe(direccion: string): Herramienta | undefined {
-  const ruta = direccion.replace(/^\/+|\/+$/g, '')
+  const ruta = rutaDe(direccion)
   return herramientas.find((herramienta) => herramienta.ruta === ruta)
 }
 
@@ -25,8 +31,10 @@ export function Marco() {
   const anterior = useRef(pathname)
 
   useEffect(() => {
-    document.title = actual ? `${actual.nombre} · H&J Open` : 'H&J Open'
-  }, [actual])
+    const ruta = rutaDe(pathname)
+    const nombre = actual?.nombre ?? politicas.find((politica) => politica.ruta === ruta)?.titulo
+    document.title = nombre ? `${nombre} · H&J Open` : 'H&J Open'
+  }, [actual, pathname])
 
   // Al cambiar de pantalla se vuelve arriba y el foco pasa al contenido nuevo, que es lo
   // que haría el navegador si de verdad cargara otra página.
